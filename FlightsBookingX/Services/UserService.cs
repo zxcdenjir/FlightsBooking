@@ -1,48 +1,68 @@
 using System;
+using System.Net.Http;
+using System.Net.Http.Headers;
 using System.Net.Http.Json;
+using System.Text.Json;
 using System.Threading.Tasks;
 using Avalonia.Controls.Notifications;
 using FlightsBookingX.Core;
 using Shared.Dtos;
+using Shared.Serialization;
 using Ursa.Controls;
 
 namespace FlightsBookingX.Services;
 
 public static class UserService
 {
-    public static async Task<UserDto?> LoginAsync(string email, string password)
-    {
-        try
-        {
-            var loginDto = new LoginDto { Email = email, Password = password };
-
-            var response = await AppState.HttpClient.PostAsJsonAsync("User/login", loginDto);
-
-            if (!response.IsSuccessStatusCode)
-            {
-                AppState.MainView?.ShowToast("Неверный логин или пароль", NotificationType.Warning);
-                return null;
-            }
-
-            return await response.Content.ReadFromJsonAsync<UserDto>();
-        }
-        catch (Exception ex)
-        {
-            AppState.MainView?.ShowToast(ex.InnerException?.Message ?? ex.Message, NotificationType.Error);
-            return null;
-        }
-    }
-
     public static async Task<UserDto?> GetCurrentUserAsync()
     {
         try
         {
-            return await AppState.HttpClient
-                .GetFromJsonAsync<UserDto>("User/me");
+            var response = await AppState.HttpClient.GetAsync("User/me");
+            var body = await response.Content.ReadAsStringAsync();
+
+            if (!response.IsSuccessStatusCode)
+            {
+                AppState.MainView?.ShowToast($"Ошибка {response.StatusCode}. {body}", NotificationType.Error);
+                return null;
+            }
+
+            var user = JsonSerializer.Deserialize(body, ApiJsonContext.Default.UserDto);
+
+            if (user == null)
+            {
+                AppState.MainView?.ShowToast("Ошибка: пустой ответ от сервера", NotificationType.Error);
+            }
+
+            return user;
         }
-        catch
+        catch (Exception ex)
         {
+            AppState.MainView?.ShowToast($"Ошибка: {ex.InnerException?.Message ?? ex.Message}", NotificationType.Error);
+
             return null;
+        }
+    }
+
+    public static async Task<bool> RegisterUserAsync(UserDto user)
+    {
+        try
+        {
+            var response = await AppState.HttpClient.PostAsJsonAsync("User/register", user, ApiJsonContext.Default.UserDto);
+            var body = await response.Content.ReadAsStringAsync();
+            if (!response.IsSuccessStatusCode)
+            {
+                AppState.MainView?.ShowToast($"Ошибка: {response.StatusCode}. {body}", NotificationType.Error);
+                return false;
+            }
+            AppState.MainView?.ShowToast("Регистрация прошла успешно! Теперь вы можете войти в систему.", NotificationType.Success);
+            return true;
+
+        }
+        catch (Exception ex)
+        {
+            AppState.MainView?.ShowToast($"Ошибка: {ex.InnerException?.Message ?? ex.Message}", NotificationType.Error);
+            return false;
         }
     }
 
@@ -51,16 +71,16 @@ public static class UserService
         try
         {
             var response = await AppState.HttpClient.GetAsync("User/ping");
-
             return response.IsSuccessStatusCode;
         }
-        catch
+        catch (Exception ex)
         {
             await OverlayMessageBox.ShowAsync(
                 "Не удалось установить соединение с сервером.\nПовторите попытку позже.",
                 "Ошибка",
                 null,
                 MessageBoxIcon.Error);
+
             return false;
         }
     }

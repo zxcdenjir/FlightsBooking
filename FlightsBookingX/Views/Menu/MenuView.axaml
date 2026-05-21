@@ -1,82 +1,290 @@
 <UserControl xmlns="https://github.com/avaloniaui"
-             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-             xmlns:icons="clr-namespace:Material.Icons.Avalonia;assembly=Material.Icons.Avalonia"
-             mc:Ignorable="d" d:DesignWidth="1600" d:DesignHeight="900"
-             x:Class="FlightsBookingX.Views.Menu.MenuView">
-    <Grid RowDefinitions="Auto, *">
-        <Border Grid.Row="0" Background="{DynamicResource BgCard}" Height="70" Padding="30,0"
-                BoxShadow="0 4 10 0 #10000000">
-            <Grid ColumnDefinitions="Auto, *, Auto">
-                <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Spacing="10">
-                    <icons:MaterialIcon Kind="Airplane" Height="30" Foreground="{DynamicResource PrimaryColor}" />
-                    <TextBlock Text="FlightsBooking" FontSize="20" FontWeight="Bold" VerticalAlignment="Center"
-                               Foreground="{DynamicResource BrandDark}" />
-                </StackPanel>
+			 xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+			 xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+			 xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+			 xmlns:models="using:Shared.Dtos"
+			 xmlns:u="https://irihi.tech/ursa"
+			 xmlns:icons="clr-namespace:Material.Icons.Avalonia;assembly=Material.Icons.Avalonia"
+			 xmlns:local="using:FlightsBookingX.Views.Menu"
+			 xmlns:vm="using:FlightsBookingX.ViewModels"
+			 mc:Ignorable="d" d:DesignWidth="1600" d:DesignHeight="900"
+			 x:Class="FlightsBookingX.Views.Menu.MenuView"
+			 x:DataType="vm:MenuViewModel">
+	<Grid RowDefinitions="Auto, *">
+		<Border Grid.Row="0" Background="{DynamicResource BgCard}" Height="70" Padding="30,0"
+				BoxShadow="0 4 10 0 #10000000">
+			<Grid ColumnDefinitions="Auto, *, Auto">
+				<StackPanel Orientation="Horizontal" VerticalAlignment="Center" Spacing="10">
+					<icons:MaterialIcon Kind="Airplane" Height="30" Foreground="{DynamicResource PrimaryColor}" />
+					<TextBlock Text="FlightsBooking" FontSize="20" FontWeight="Bold" VerticalAlignment="Center"
+							   Foreground="{DynamicResource BrandDark}" />
+				</StackPanel>
 
-                <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="15" VerticalAlignment="Center">
-                    <HyperlinkButton Name="AdminPanelButton" IsVisible="True" Margin="0,0,10,0"
-                                     VerticalAlignment="Center"
-                                     Click="AdminPanelButton_OnClick">
-                        <StackPanel Orientation="Horizontal" Spacing="8">
-                            <icons:MaterialIcon Kind="ShieldAccount" Height="25" />
-                            <TextBlock Text="Админ-панель" VerticalAlignment="Center" FontWeight="Bold"
-                                       Foreground="{DynamicResource PrimaryColor}" />
-                        </StackPanel>
-                    </HyperlinkButton>
+				<Button Grid.Column="2" Click="OpenDrawerButton_Click" VerticalAlignment="Center" Padding="5">
+					<icons:MaterialIcon Kind="Menu" Foreground="{DynamicResource PrimaryColor}" Height="25"/>
+				</Button>
+			</Grid>
+		</Border>
 
-                    <StackPanel VerticalAlignment="Center">
-                        <ToggleButton Name="UserPopupButton" Classes="Link">
-                            <StackPanel Orientation="Horizontal" Spacing="8">
-                                <icons:MaterialIcon Kind="Account" Height="25" />
-                                <TextBlock Name="PersonalCabinetBlock" Text="Личный кабинет" VerticalAlignment="Center"
-                                           FontWeight="SemiBold" />
-                            </StackPanel>
-                        </ToggleButton>
+		<Grid Grid.Row="1" RowDefinitions="Auto,*" Margin="40 40 40 20" RowSpacing="30">
+			<Border Grid.Row="0" Background="{DynamicResource BgCard}" Padding="25" CornerRadius="12"
+					BoxShadow="0 2 8 0 #08000000">
+				<StackPanel Spacing="20">
+					<TextBlock Text="Поиск рейсов" FontSize="22" FontWeight="Bold" />
 
-                        <!-- Поменять на Drawer и перенести в него кнопку выхода -->
-                        <Popup IsOpen="{Binding #UserPopupButton.IsChecked, Mode=TwoWay}"
-                               PlacementTarget="{Binding #UserPopupButton}"
-                               Placement="Bottom"
-                               IsLightDismissEnabled="True"
-                               Width="300">
+					<Grid ColumnDefinitions="*, 15, *, 15, Auto, 15, Auto, 10, Auto">
+						<StackPanel Grid.Column="0">
+							<TextBlock Text="Откуда" Classes="label" Margin="0 0 0 8" />
+							<u:AutoCompleteBox
+							Name="FromBox"
+							IsTextCompletionEnabled="True"
+							MinimumPrefixLength="0"
+							FilterMode="Contains"
+							PlaceholderText="Город или аэропорт"
+							MaxDropDownHeight="160"
+							Classes="ClearButton"/>
+						</StackPanel>
 
-                            <Border Name="PopupContent"
-                                    Background="{DynamicResource BgCard}"
-                                    Padding="15"
-                                    CornerRadius="8"
-                                    BoxShadow="0 4 12 0 #20000000"
-                                    Margin="0,5,0,0">
-                                <StackPanel Spacing="10">
-                                    <TextBlock Text="Профиль" FontWeight="Bold" />
+						<StackPanel Grid.Column="2">
+							<TextBlock Text="Куда" Classes="label" Margin="0 0 0 8" />
+							<u:AutoCompleteBox
+							Name="ToBox"
+							IsTextCompletionEnabled="True"
+							MinimumPrefixLength="0"
+							FilterMode="Contains"
+							Classes="ClearButton"
+							PlaceholderText="Город или аэропорт"
+							MaxDropDownHeight="160" />
+						</StackPanel>
 
-                                    <Separator Height="1" Background="{DynamicResource BgInput}" Margin="0, 6" />
+						<StackPanel Grid.Column="4" Width="218">
+							<TextBlock Text="Сортировать по" Classes="label" Margin="0 0 0 8" />
+							<ComboBox
+							Name="SortingBox"
+							Height="40"
+							SelectionChanged="SortingBox_SelectionChanged"
+							SelectedIndex="0"
+							HorizontalAlignment="Stretch"
+							VerticalContentAlignment="Center">
+								<ComboBoxItem Content="Сначала ближайшие" />
+								<ComboBoxItem Content="Сначала дешевые" />
+							</ComboBox>
+						</StackPanel>
 
-                                    <Button Name="EditProfile" Classes="Link">
-                                        <StackPanel Orientation="Horizontal" Spacing="8">
-                                            <TextBlock Text="Редактировать профиль" VerticalAlignment="Center"
-                                                       FontWeight="SemiBold" />
-                                        </StackPanel>
-                                    </Button>
+						<Button
+						Name="SearchButton"
+						Click="SearchButton_OnClick"
+						Grid.Column="6" Content="Найти билеты" Width="180"
+						VerticalAlignment="Bottom"
+						Height="40"
+						VerticalContentAlignment="Center"
+						Theme="{StaticResource SolidButton}"/>
 
-                                    <Button Name="ShowTickets" Classes="Link" Click="ShowTickets_OnClick">
-                                        <StackPanel Orientation="Horizontal" Spacing="8">
-                                            <TextBlock Text="Забронированные билеты" VerticalAlignment="Center"
-                                                       FontWeight="SemiBold" />
-                                        </StackPanel>
-                                    </Button>
-                                </StackPanel>
+						<Button
+						VerticalAlignment="Bottom"
+						Grid.Column="8"
+						Height="{Binding #SearchButton.Bounds.Height}"
+						Width="{Binding $self.Bounds.Height}"
+						ToolTip.Tip="Сбросить все фильтры"
+						Click="ResetFiltersButton_OnClick"
+						Padding="0"
+						Theme="{StaticResource OutlineButton}">
+							<icons:MaterialIcon Kind="FilterVariantRemove" Height="25"/>
+						</Button>
+					</Grid>
+				</StackPanel>
+			</Border>
 
-                            </Border>
-                        </Popup>
-                    </StackPanel>
-                    <Rectangle Width="1" Height="24" Fill="{DynamicResource BgInput}" Margin="5,0" />
-                    <HyperlinkButton Classes="Danger" Click="LogoutButton_OnClick" VerticalAlignment="Center">
-                        <TextBlock Text="Выйти" FontWeight="SemiBold" Foreground="#fc725a"/>
-                    </HyperlinkButton>
-                </StackPanel>
-            </Grid>
-        </Border>
-    </Grid>
+			<Grid Grid.Row="1" RowDefinitions="Auto, *, Auto" RowSpacing="15">
+				<TextBlock Grid.Row="0" Text="Доступные билеты" FontSize="18" FontWeight="SemiBold"
+						   Foreground="{DynamicResource TextSecondary}" />
+
+				<Border Grid.Row="1" CornerRadius="20" ClipToBounds="True" Background="{DynamicResource BgInput}">
+					<ScrollViewer
+					Name="FlightsScrollViewer"
+					HorizontalScrollBarVisibility="Disabled"
+					VerticalScrollBarVisibility="Auto"
+					AllowAutoHide="True">
+						<ItemsControl
+						Name="FlightsItemsControl"
+						Padding="10"
+						CornerRadius="20">
+							<ItemsControl.ItemsPanel>
+								<ItemsPanelTemplate>
+									<StackPanel Spacing="10" />
+								</ItemsPanelTemplate>
+							</ItemsControl.ItemsPanel>
+
+							<ItemsControl.ItemTemplate>
+								<DataTemplate x:DataType="models:FlightDto">
+									<Border Background="{DynamicResource BgCard}" CornerRadius="12" Padding="20"
+											BoxShadow="0 2 5 0 #05000000">
+										<Grid ColumnDefinitions="360, 2*, 360, Auto">
+
+											<StackPanel Grid.Column="0" VerticalAlignment="Center">
+												<TextBlock Text="{Binding DepartureTime, StringFormat='{}{0:HH:mm}'}"
+														   FontSize="24" FontWeight="Bold" />
+
+												<TextBlock Classes="subtitle" Margin="0">
+													<TextBlock.Text>
+														<MultiBinding StringFormat="{}{0}, {1}">
+															<Binding Path="FromAirport.Code" />
+															<Binding Path="FromAirport.City.Name" />
+														</MultiBinding>
+													</TextBlock.Text>
+												</TextBlock>
+
+												<StackPanel Orientation="Horizontal">
+													<TextBlock
+													Text="{Binding DepartureTime, StringFormat='{}{0:dd MMMM, ddd}'}"
+													Classes="subtitle" Margin="0" />
+												</StackPanel>
+
+											</StackPanel>
+
+											<StackPanel Grid.Column="1" VerticalAlignment="Center"
+														HorizontalAlignment="Center">
+
+												<TextBlock
+												Text="{Binding OnTheWay, StringFormat='{}{0:h\\ч\\ m\\м} в пути'}"
+												FontSize="12"
+												Foreground="{DynamicResource TextSecondary}"
+												HorizontalAlignment="Center" />
+
+												<Grid ColumnDefinitions="Auto, *, Auto" Width="220" Margin="0,8">
+
+													<icons:MaterialIcon
+													Kind="AirplaneTakeoff"
+													Width="24" Height="24"
+													Foreground="{DynamicResource PrimaryColor}"/>
+
+													<Grid Grid.Column="1" Margin="8,0">
+
+														<Ellipse
+														Width="6" Height="6"
+														Fill="{DynamicResource PrimaryColor}"
+														HorizontalAlignment="Left"
+														VerticalAlignment="Center"/>
+
+														<Rectangle
+														Height="2"
+														Margin="6,0"
+														HorizontalAlignment="Stretch">
+
+															<Rectangle.Fill>
+																<DrawingBrush
+																TileMode="Tile"
+																DestinationRect="0,0,12,2"
+																SourceRect="0,0,12,2"
+																Stretch="None">
+
+																	<DrawingBrush.Drawing>
+																		<GeometryDrawing Brush="{DynamicResource PrimaryColor}">
+																			<GeometryDrawing.Geometry>
+																				<RectangleGeometry Rect="0,0,8,2"/>
+																			</GeometryDrawing.Geometry>
+																		</GeometryDrawing>
+																	</DrawingBrush.Drawing>
+
+																</DrawingBrush>
+															</Rectangle.Fill>
+														</Rectangle>
+
+														<Ellipse
+														Width="6" Height="6"
+														Fill="{DynamicResource PrimaryColor}"
+														HorizontalAlignment="Right"
+														VerticalAlignment="Center"/>
+
+													</Grid>
+
+													<icons:MaterialIcon
+													Grid.Column="2"
+													Kind="AirplaneLanding"
+													Width="24" Height="24"
+													Foreground="{DynamicResource PrimaryColor}"/>
+
+												</Grid>
+
+												<TextBlock FontSize="12"
+														   Foreground="{DynamicResource TextSecondary}"
+														   HorizontalAlignment="Center">
+													<TextBlock.Text>
+														<MultiBinding StringFormat="Рейс: {0} ({1} {2})">
+															<Binding Path="FlightNumber" />
+															<Binding Path="Aircraft.Manufacturer" />
+															<Binding Path="Aircraft.Model" />
+														</MultiBinding>
+													</TextBlock.Text>
+												</TextBlock>
+
+											</StackPanel>
+
+											<StackPanel Grid.Column="2" VerticalAlignment="Center"
+														HorizontalAlignment="Right">
+												<TextBlock Text="{Binding ArrivalTime, StringFormat='{}{0:HH:mm}'}"
+														   FontSize="24" FontWeight="Bold"
+														   HorizontalAlignment="Right" />
+												<TextBlock Classes="subtitle" Margin="0"
+														   HorizontalAlignment="Right">
+													<TextBlock.Text>
+														<MultiBinding StringFormat="{}{0}, {1}">
+															<Binding Path="ToAirport.Code" />
+															<Binding Path="ToAirport.City.Name" />
+														</MultiBinding>
+													</TextBlock.Text>
+												</TextBlock>
+
+												<TextBlock
+												Text="{Binding ArrivalTime, StringFormat='{}{0:dd MMMM, ddd}'}"
+												Classes="subtitle" Margin="0" TextAlignment="Right" />
+
+											</StackPanel>
+
+											<Border Grid.Column="3" Margin="20,0,0,0" Padding="20,0,0,0"
+													BorderBrush="{DynamicResource BgInput}" BorderThickness="1,0,0,0" MinWidth="150">
+												<StackPanel VerticalAlignment="Center" Spacing="10">
+													<TextBlock Text="{Binding BasePrice, StringFormat='от {0:N0} ₽'}"
+															   FontSize="22" FontWeight="Bold"
+															   Foreground="{DynamicResource PrimaryColor}"
+															   HorizontalAlignment="Center" />
+													<Button Theme="{StaticResource SolidButton}" Content="Купить" Width="120" Height="40"
+															Padding="0" Click="BuyButton_OnClick" />
+												</StackPanel>
+											</Border>
+										</Grid>
+									</Border>
+								</DataTemplate>
+							</ItemsControl.ItemTemplate>
+						</ItemsControl>
+					</ScrollViewer>
+				</Border>
+
+				<u:Pagination Name="FlightsPagination" Grid.Row="2" HorizontalAlignment="Center" PageSize="10" CurrentPageChanged="FlightsPagination_CurrentPageChanged"/>
+
+				<StackPanel Name="ResetFiltersPanel" Grid.Row="1" VerticalAlignment="Center" Spacing="20"
+							IsVisible="False">
+					<TextBlock FontSize="22" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"
+							   TextAlignment="Center" Text="Ничего не удалось найти." />
+				</StackPanel>
+
+				<Border Grid.Row="1" CornerRadius="20" ClipToBounds="True" Background="{DynamicResource BgInput}" IsVisible="{Binding IsFlightsLoading}">
+					<ScrollViewer
+					HorizontalScrollBarVisibility="Disabled"
+					VerticalScrollBarVisibility="Disabled"
+					AllowAutoHide="True">
+						<Border Padding="10">
+							<StackPanel Spacing="10">
+								<u:Skeleton IsActive="True" IsLoading="True" CornerRadius="12" Height="116.67"/>
+								<u:Skeleton IsActive="True" IsLoading="True" CornerRadius="12" Height="116.67"/>
+								<u:Skeleton IsActive="True" IsLoading="True" CornerRadius="12" Height="116.67"/>
+								<u:Skeleton IsActive="True" IsLoading="True" CornerRadius="12" Height="116.67"/>
+								<u:Skeleton IsActive="True" IsLoading="True" CornerRadius="12" Height="116.67"/>
+							</StackPanel>
+						</Border>
+					</ScrollViewer>
+				</Border>
+			</Grid>
+		</Grid>
+	</Grid>
 </UserControl>

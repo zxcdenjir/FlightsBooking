@@ -10,19 +10,16 @@
         <AndroidPackageFormat>apk</AndroidPackageFormat>
         <AndroidEnableProfiledAot>false</AndroidEnableProfiledAot>
     </PropertyGroup>
-
     <ItemGroup>
-        <AndroidResource Include="Icon.png">
-            <Link>Resources\drawable\Icon.png</Link>
-        </AndroidResource>
+      <None Remove="Icon.png" />
     </ItemGroup>
 
     <ItemGroup>
-        <PackageReference Include="Avalonia.Android" Version="$(AvaloniaVersion)"/>
-        <PackageReference Include="Xamarin.AndroidX.Core.SplashScreen" Version="1.2.0.2"/>
+        <PackageReference Include="Avalonia.Android" Version="$(AvaloniaVersion)" />
+        <PackageReference Include="Xamarin.AndroidX.Core.SplashScreen" Version="1.2.0.2" />
     </ItemGroup>
 
     <ItemGroup>
-        <ProjectReference Include="..\FlightsBookingX\FlightsBookingX.csproj"/>
+        <ProjectReference Include="..\FlightsBookingX\FlightsBookingX.csproj" />
     </ItemGroup>
 </Project>

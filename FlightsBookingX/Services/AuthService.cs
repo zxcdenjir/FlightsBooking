@@ -1,28 +1,32 @@
-using FlightsBookingX.Core;
-using FlightsBookingX.Core.Session;
-using Shared.Dtos;
-using System.Net.Http;
+using System;
 using System.Net.Http.Headers;
 using System.Net.Http.Json;
 using System.Threading.Tasks;
+using FlightsBookingX.Core;
+using FlightsBookingX.Core.Session;
+using Shared.Dtos;
+using Shared.Serialization;
 
 namespace FlightsBookingX.Services;
 
 public static class AuthService
 {
-    private static ISessionStorage sessionStorage = null!;
+    private static readonly ISessionStorage? SessionStorage;
 
     static AuthService()
     {
         if (Platform.IsDesktop)
-            sessionStorage = new FileSessionStorage();
+            SessionStorage = new FileSessionStorage();
         else if (Platform.IsAndroid)
-            sessionStorage = new AndroidSessionStorage();
+            SessionStorage = new AndroidSessionStorage();
     }
 
     public static string? Token { get; private set; }
 
-    public static async Task<bool> LoginAsync(string email, string password, bool rememberMe)
+    public static async Task<(bool Success, string? Error)> LoginAsync(
+        string email,
+        string password,
+        bool rememberMe)
     {
         try
         {
@@ -32,56 +36,66 @@ public static class AuthService
                 {
                     Email = email,
                     Password = password
-                });
+                },
+                ApiJsonContext.Default.LoginDto);
 
             if (!response.IsSuccessStatusCode)
-                return false;
+            {
+                var error = await response.Content.ReadAsStringAsync();
 
-            var tokenDto = await response.Content.ReadFromJsonAsync<TokenDto>();
+                return (false,
+                    string.IsNullOrWhiteSpace(error)
+                        ? $"Ошибка входа ({response.StatusCode})"
+                        : error);
+            }
+
+            var tokenDto = await response.Content.ReadFromJsonAsync(ApiJsonContext.Default.TokenDto);
 
             if (tokenDto == null || string.IsNullOrWhiteSpace(tokenDto.Token))
-                return false;
+                return (false, "Сервер не вернул токен");
 
             Token = tokenDto.Token;
-
             SetAuthHeader(Token);
 
-            if (rememberMe)
-                await sessionStorage.SaveTokenAsync(Token);
+            if (rememberMe && SessionStorage != null)
+                await SessionStorage.SaveTokenAsync(Token);
 
-            return true;
+            return (true, null);
         }
-        catch
+        catch (Exception ex)
         {
-            return false;
+            return (false, $"Ошибка соединения: {ex.Message}");
         }
     }
 
-    public static async Task<bool> RestoreSessionAsync()
+    public static async Task<(bool Success, string? Error)> RestoreSessionAsync()
     {
-        var token = await sessionStorage.LoadTokenAsync();
+        if (SessionStorage == null)
+            return (false, "SessionStorage не инициализирован");
+
+        var token = await SessionStorage.LoadTokenAsync();
 
         if (string.IsNullOrWhiteSpace(token))
-            return false;
+            return (false, "Нет сохранённой сессии");
 
         Token = token;
-
         SetAuthHeader(token);
 
-        return true;
+        return (true, null);
     }
 
     public static async Task LogoutAsync()
     {
         Token = null;
-
         AppState.HttpClient.DefaultRequestHeaders.Authorization = null;
 
-        await sessionStorage.ClearAsync();
+        if (SessionStorage != null)
+            await SessionStorage.ClearAsync();
     }
 
     private static void SetAuthHeader(string token)
     {
-        AppState.HttpClient.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", token);
+        AppState.HttpClient.DefaultRequestHeaders.Authorization =
+            new AuthenticationHeaderValue("Bearer", token);
     }
 }

@@ -48,19 +48,12 @@ public partial class LoginView : UserControl
 
         try
         {
-            ISessionStorage sessionStorage = null!;
+            var result  = await AuthService.LoginAsync(email, password, RememberMeCheckBox.IsChecked == true);
 
-            if (Platform.IsDesktop)
-                sessionStorage = new FileSessionStorage();
-            else if (Platform.IsAndroid)
-                sessionStorage = new AndroidSessionStorage();
-
-
-            var success = await AuthService.LoginAsync(email, password, RememberMeCheckBox.IsChecked == true);
-
-            if (!success)
+            if (!result.Success)
             {
-                AppState.MainView?.ShowToast("Неверный логин или пароль!", NotificationType.Warning);
+                AppState.MainView?.ShowToast(result.Error ?? "Неизвестная ошибка", NotificationType.Error);
+
                 return;
             }
 
@@ -68,16 +61,15 @@ public partial class LoginView : UserControl
 
             if (authUser != null)
             {
-                if (RememberMeCheckBox.IsChecked == true)
-                {
-
-                }
-
                 AppState.CurrentUser = authUser;
 
                 AppState.MainView?.ShowToast($"Добро пожаловать, {authUser.FirstName}!", NotificationType.Success);
 
                 AppState.MainView?.ShowMenu();
+            }
+            else
+            {
+                AppState.MainView?.ShowToast("Ошибка", NotificationType.Success);
             }
         }
         catch (Exception ex)

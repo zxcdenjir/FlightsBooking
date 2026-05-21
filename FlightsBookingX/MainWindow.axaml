@@ -1,12 +1,43 @@
-<Window xmlns="https://github.com/avaloniaui"
-        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        xmlns:vm="using:FlightsBookingX.ViewModels"
-        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        xmlns:views="using:FlightsBookingX.Views"
-        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
-        x:Class="FlightsBookingX.Views.MainWindow"
-        Icon="/Assets/avalonia-logo.ico"
-        Title="FlightsBookingX">
-        <views:MainView />
-</Window>
+<u:UrsaWindow xmlns="https://github.com/avaloniaui"
+              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+              xmlns:views="clr-namespace:FlightsBookingX.Views"
+              xmlns:u="https://irihi.tech/ursa"
+              mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+              x:Class="FlightsBookingX.MainWindow"
+              Title="FlightsBooking | Бронирование авиабилетов"
+              MinWidth="1280" MinHeight="720"
+              WindowState="Maximized"
+              Icon="/Assets/Logo.png"
+              ExtendClientAreaToDecorationsHint="True"
+              IsFullScreenButtonVisible="False"
+              IsTitleBarVisible="True"
+              IsManagedResizerVisible="{OnPlatform Default=False, Linux=True}"
+              Padding="0 32 0 0">
+    <u:UrsaWindow.RightContent>
+        <u:ThemeToggleButton
+            Name="ThemeToggleButton"
+            Mode="Indicator" />
+    </u:UrsaWindow.RightContent>
+    
+    <u:UrsaWindow.TitleBarContent>
+        <Grid ColumnDefinitions="32,*" RowSpacing="15">
+            <Border
+                Name="WindowIcon"
+                Height="32"
+                Width="32"
+                VerticalAlignment="Top"
+                HorizontalAlignment="Left"
+                Padding="5">
+                <Image
+                    Stretch="Uniform"
+                    Source="/Assets/Logo.png" />
+            </Border>
+            <TextBlock Grid.Column="1" Text="FlightsBooking" VerticalAlignment="Center" FontWeight="Bold"/>
+        </Grid>
+    </u:UrsaWindow.TitleBarContent>
+    
+    <views:MainView />
+    
+</u:UrsaWindow>

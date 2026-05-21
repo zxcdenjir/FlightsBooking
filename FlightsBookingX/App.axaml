@@ -1,10 +1,177 @@
 <Application xmlns="https://github.com/avaloniaui"
-             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             x:Class="FlightsBookingX.App"
-             RequestedThemeVariant="Default">
-             <!-- "Default" ThemeVariant follows system theme variant. "Dark" or "Light" are other available options. -->
-  
-    <Application.Styles>
-        <FluentTheme />
-    </Application.Styles>
+			 xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+			 xmlns:semi="https://irihi.tech/semi"
+			 xmlns:u="https://irihi.tech/ursa"
+			 xmlns:avalonia="clr-namespace:Material.Icons.Avalonia;assembly=Material.Icons.Avalonia"
+			 x:Class="FlightsBookingX.App"
+			 RequestedThemeVariant="Default">
+	<Application.Styles>
+		<semi:SemiTheme Locale="ru-RU" />
+		<semi:UrsaSemiTheme Locale="ru-RU" />
+		<semi:SemiPopupAnimations />
+		<avalonia:MaterialIconStyles />
+
+		<Style Selector="Window">
+			<Setter Property="WindowStartupLocation" Value="CenterOwner" />
+		</Style>
+
+		<Style Selector="u|IconButton#PART_ThemeButton">
+			<Setter Property="BorderThickness" Value="0 0 0 0" />
+		</Style>
+
+		<Style Selector="TextBlock.h1">
+			<Setter Property="FontSize" Value="36" />
+			<Setter Property="FontWeight" Value="Bold" />
+			<Setter Property="Foreground" Value="{DynamicResource TextPrimary}" />
+			<Setter Property="Margin" Value="0,0,0,10" />
+		</Style>
+		<Style Selector="TextBlock.subtitle">
+			<Setter Property="FontSize" Value="16" />
+			<Setter Property="Foreground" Value="{DynamicResource TextSecondary}" />
+			<Setter Property="Margin" Value="0,0,0,40" />
+		</Style>
+		<Style Selector="TextBlock.label">
+			<Setter Property="FontSize" Value="14" />
+			<Setter Property="FontWeight" Value="SemiBold" />
+			<Setter Property="Foreground" Value="{DynamicResource TextMuted}" />
+			<Setter Property="Margin" Value="0,0,0,0" />
+		</Style>
+
+		<Style Selector="TextBox">
+			<Setter Property="CornerRadius" Value="10"/>
+			<Setter Property="Padding" Value="12,10"/>
+		</Style>
+
+		<Style Selector="Button">
+			<Setter Property="CornerRadius" Value="10"/>
+			<Setter Property="Padding" Value="12,10"/>
+		</Style>
+
+		<Style Selector="Button#PART_YesButton">
+			<Setter Property="CornerRadius" Value="6"/>
+			<Setter Property="Padding" Value="12 0"/>
+		</Style>
+		<Style Selector="Button#PART_NoButton">
+			<Setter Property="CornerRadius" Value="6"/>
+			<Setter Property="Padding" Value="12 0"/>
+		</Style>
+		<Style Selector="Button#PART_OKButton">
+			<Setter Property="CornerRadius" Value="6"/>
+			<Setter Property="Padding" Value="12 0"/>
+		</Style>
+		<Style Selector="Button#PART_CancelButton">
+			<Setter Property="CornerRadius" Value="6"/>
+			<Setter Property="Padding" Value="12 0"/>
+		</Style>
+		<Style Selector="Button#PART_MinimizeButton">
+			<Setter Property="CornerRadius" Value="3"/>
+			<Setter Property="Padding" Value="0"/>
+		</Style>
+		<Style Selector="Button#PART_MaximizeButton">
+			<Setter Property="CornerRadius" Value="3"/>
+			<Setter Property="Padding" Value="0"/>
+		</Style>
+		<Style Selector="Button#PART_CloseButton">
+			<Setter Property="CornerRadius" Value="3"/>
+			<Setter Property="Padding" Value="0"/>
+		</Style>
+
+		<Style Selector="ComboBox">
+			<Setter Property="CornerRadius" Value="10"/>
+			<Setter Property="Padding" Value="12,10"/>
+			<Style Selector="^ /template/ ContentPresenter#ContentPresenter">
+				<Setter Property="VerticalAlignment" Value="Center"/>
+			</Style>
+		</Style>
+
+		<Style Selector="u|AutoCompleteBox">
+			<Setter Property="CornerRadius" Value="10"/>
+			<Setter Property="Padding" Value="12,10"/>
+		</Style>
+
+		<Style Selector="u|DatePickerBase">
+			<Setter Property="CornerRadius" Value="10"/>
+			<Setter Property="Padding" Value="12,10"/>
+		</Style>
+
+		<Style Selector="TextBox.ForValidation">
+			<Setter Property="Height" Value="50"/>
+			<Style Selector="^ /template/ Border">
+				<Setter Property="Height" Value="38"/>
+				<Setter Property="VerticalAlignment" Value="Top" />
+			</Style>
+			<Style Selector="^ /template/ DataValidationErrors /template/ ContentControl#InlineDataValidationContentControl">
+				<Setter Property="FontSize" Value="10"/>
+				<Setter Property="Margin" Value="0"/>
+			</Style>
+		</Style>
+
+		<Style Selector="u|DateOnlyPicker.ForValidation">
+			<Setter Property="Height" Value="45"/>
+			<Style Selector="^ /template/ DataValidationErrors /template/ ContentControl#InlineDataValidationContentControl">
+				<Setter Property="FontSize" Value="10"/>
+				<Setter Property="Margin" Value="0"/>
+			</Style>
+		</Style>
+
+		<Style Selector="u|StandardDrawerControl[Position=Right] /template/ Border#PART_Root">
+			<Setter Property="Background" Value="{DynamicResource BgCard}"/>
+		</Style>
+
+		<Style Selector="u|MessageBoxControl">
+			<Setter Property="CornerRadius" Value="10"/>
+		</Style>
+
+		<Style Selector="u|Banner.Bordered /template/ Panel">
+			<Setter Property="VerticalAlignment" Value="Center"/>
+		</Style>
+
+	</Application.Styles>
+
+	<Application.Resources>
+		<ResourceDictionary>
+			<ResourceDictionary.ThemeDictionaries>
+
+				<ResourceDictionary x:Key="Light">
+					<SolidColorBrush x:Key="TextPrimary" Color="#1C1F23" />
+					<SolidColorBrush x:Key="TextSecondary" Color="#667085" />
+					<SolidColorBrush x:Key="TextMuted" Color="#475467" />
+					<SolidColorBrush x:Key="TextOnPrimary" Color="#FFFFFF" />
+
+					<SolidColorBrush x:Key="BgPage" Color="#F4F6F8" />
+					<SolidColorBrush x:Key="BgCard" Color="#FFFFFF" />
+					<SolidColorBrush x:Key="BgCardSecondary" Color="#FAFBFC" />
+					<SolidColorBrush x:Key="BgInput" Color="#F1F3F5" />
+
+					<SolidColorBrush x:Key="BorderColor" Color="#E4E7EC" />
+
+					<SolidColorBrush x:Key="PrimaryColor" Color="#4F7CF7" />
+					<SolidColorBrush x:Key="PrimaryHover" Color="#3B6EF3" />
+
+					<SolidColorBrush x:Key="BrandDark" Color="#1D4ED8" />
+					<SolidColorBrush x:Key="BrandLight" Color="#DBEAFE" />
+				</ResourceDictionary>
+
+				<ResourceDictionary x:Key="Dark">
+					<SolidColorBrush x:Key="TextPrimary" Color="#F4F7FA" />
+					<SolidColorBrush x:Key="TextSecondary" Color="#A7B0BA" />
+					<SolidColorBrush x:Key="TextMuted" Color="#7D8691" />
+					<SolidColorBrush x:Key="TextOnPrimary" Color="#FFFFFF" />
+
+					<SolidColorBrush x:Key="BgPage" Color="#16181D" />
+					<SolidColorBrush x:Key="BgCard" Color="#1F2329" />
+					<SolidColorBrush x:Key="BgCardSecondary" Color="#262B33" />
+					<SolidColorBrush x:Key="BgInput" Color="#2B313A" />
+
+					<SolidColorBrush x:Key="BorderColor" Color="#323842" />
+
+					<SolidColorBrush x:Key="PrimaryColor" Color="#5B8FF9" />
+					<SolidColorBrush x:Key="PrimaryHover" Color="#7AA2FF" />
+
+					<SolidColorBrush x:Key="BrandDark" Color="#DCE7FF" />
+					<SolidColorBrush x:Key="BrandLight" Color="#294172" />
+				</ResourceDictionary>
+			</ResourceDictionary.ThemeDictionaries>
+		</ResourceDictionary>
+	</Application.Resources>
 </Application>

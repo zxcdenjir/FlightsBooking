@@ -4,13 +4,17 @@
         <OutputType>Exe</OutputType>
         <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
         <Nullable>enable</Nullable>
+        <WasmBuildNative>true</WasmBuildNative>
     </PropertyGroup>
-
     <ItemGroup>
-        <PackageReference Include="Avalonia.Browser" Version="$(AvaloniaVersion)"/>
+      <None Include="wwwroot\favicon.ico" />
     </ItemGroup>
 
     <ItemGroup>
-        <ProjectReference Include="..\FlightsBookingX\FlightsBookingX.csproj"/>
+        <PackageReference Include="Avalonia.Browser" Version="$(AvaloniaVersion)" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="..\FlightsBookingX\FlightsBookingX.csproj" />
     </ItemGroup>
 </Project>

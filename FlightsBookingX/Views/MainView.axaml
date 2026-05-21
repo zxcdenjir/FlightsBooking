@@ -1,16 +1,31 @@
-<UserControl xmlns="https://github.com/avaloniaui"
-             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-             xmlns:vm="using:FlightsBookingX.ViewModels"
-             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
-             x:Class="FlightsBookingX.Views.MainView"
-             x:DataType="vm:MainViewModel">
-  <Design.DataContext>
-    <!-- This only sets the DataContext for the previewer in an IDE,
-         to set the actual DataContext for runtime, set the DataContext property in code (look at App.axaml.cs) -->
-    <vm:MainViewModel />
-  </Design.DataContext>
+<u:UrsaView xmlns="https://github.com/avaloniaui"
+			xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+			xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+			xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+			xmlns:u="https://irihi.tech/ursa"
+			xmlns:views="clr-namespace:FlightsBookingX.Views"
+			mc:Ignorable="d" d:DesignWidth="1600" d:DesignHeight="900"
+			x:Class="FlightsBookingX.Views.MainView"
+			x:DataType="views:MainView"
+			x:CompileBindings="False">
+	
 
-  <TextBlock Text="{Binding Greeting}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
-</UserControl>
+	<u:OverlayDialogHost Name="OverlayDialogHost">
+		<Grid>
+			<u:LoadingContainer
+			Name="LoadingContainer"
+			LoadingMessage="Загрузка..."
+			Width="{Binding #OverlayDialogHost.Bounds.Width}"
+			Height="{Binding #OverlayDialogHost.Bounds.Height}"
+			HorizontalContentAlignment="Stretch"
+			VerticalContentAlignment="Stretch">
+				<TransitioningContentControl
+				Name="MainPresenter">
+					<TransitioningContentControl.PageTransition>
+						<CrossFade Duration="0:00:00.250" />
+					</TransitioningContentControl.PageTransition>
+				</TransitioningContentControl>
+			</u:LoadingContainer>
+		</Grid>
+	</u:OverlayDialogHost>
+</u:UrsaView>

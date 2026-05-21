@@ -1,11 +1,111 @@
+using Avalonia;
 using Avalonia.Controls;
+using Avalonia.Controls.ApplicationLifetimes;
+using Avalonia.Controls.Notifications;
+using Avalonia.Markup.Xaml;
+using FlightsBookingX.Core;
+using FlightsBookingX.Services;
+using FlightsBookingX.Views.Authorization;
+using FlightsBookingX.Views.Menu;
+using Shared.Dtos;
+using System;
+using System.Threading.Tasks;
+using Ursa.Controls;
 
 namespace FlightsBookingX.Views;
 
-public partial class MainView : UserControl
+public partial class MainView : UrsaView
 {
+    public WindowToastManager ToastManager { get; private set; } = null!;
+
     public MainView()
     {
         InitializeComponent();
+
+        DataContext = this;
+
+        Loaded += async (_, _) =>
+        {
+            AppState.MainView = this;
+
+            ToastManager = new WindowToastManager(TopLevel.GetTopLevel(this))
+            {
+                MaxItems = 3
+            };
+
+            StartLoading();
+
+            try
+            {
+                if (!await UserService.IsApiAvailableAsync())
+                {
+                    if (Application.Current!.ApplicationLifetime is IClassicDesktopStyleApplicationLifetime app)
+                    {
+                        app.Shutdown();
+                    }
+                    return;
+                }
+
+                if (Platform.IsAndroid || Platform.IsDesktop)
+                {
+                    var restored = await AuthService.RestoreSessionAsync();
+
+                    if (restored.Success)
+                    {
+                        var user = await UserService.GetCurrentUserAsync();
+                        AppState.CurrentUser = user;
+                    }
+                }
+
+                StopLoading();
+            }
+            catch (Exception ex)
+            {
+                StopLoading();
+                ShowToast(ex.InnerException?.Message ?? ex.Message, NotificationType.Error);
+            }
+            
+            if (AppState.CurrentUser != null)
+                ShowMenu();
+            else
+                ShowWelcome();
+        };
+    }
+
+    public void ShowToast(string message, NotificationType notificationType)
+    {
+        ToastManager.Show(
+            content: message,
+            showIcon: true,
+            showClose: true,
+            type: notificationType,
+            expiration: TimeSpan.FromSeconds(3),
+            classes: ["Light"]
+        );
+    }
+
+    public void StartLoading()
+    {
+        LoadingContainer.IsLoading = true;
+    }
+
+    public void StopLoading()
+    {
+        LoadingContainer.IsLoading = false;
+    }
+
+    public void ShowWelcome()
+    {
+        MainPresenter.Content = new WelcomeView();
+    }
+
+    public void ShowMenu()
+    {
+        MainPresenter.Content = new MenuView();
+    }
+
+    public void ShowSeatSelection(FlightDto flight)
+    {
+        MainPresenter.Content = new SeatSelectionView(flight);
     }
 }
