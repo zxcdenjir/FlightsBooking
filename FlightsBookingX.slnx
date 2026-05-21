@@ -1,0 +1,11 @@
+<Solution>
+  <Project Path="FlightsBookingX.Android/FlightsBookingX.Android.csproj">
+    <Deploy />
+  </Project>
+  <Project Path="FlightsBookingX.Browser/FlightsBookingX.Browser.csproj" />
+  <Project Path="FlightsBookingX.Desktop/FlightsBookingX.Desktop.csproj" />
+  <Project Path="FlightsBookingX.iOS/FlightsBookingX.iOS.csproj">
+    <Deploy />
+  </Project>
+  <Project Path="FlightsBookingX/FlightsBookingX.csproj" />
+</Solution>

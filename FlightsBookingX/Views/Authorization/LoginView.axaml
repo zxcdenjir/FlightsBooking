@@ -1,0 +1,32 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:u="https://irihi.tech/ursa"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             x:Class="FlightsBookingX.Views.Authorization.LoginView">
+    <Border Padding="60,40">
+        <StackPanel VerticalAlignment="Center" MaxWidth="500">
+            <TextBlock Text="Добро пожаловать" Classes="h1" />
+            <TextBlock Text="Пожалуйста, войдите в свой аккаунт" Classes="subtitle" />
+
+            <u:Form HorizontalAlignment="Stretch">
+                <TextBox PlaceholderText="name@example.com" Name="EmailBox" u:FormItem.Label="Email" Classes="ClearButton"/>
+                <TextBox PlaceholderText="Введите пароль" PasswordChar="•" Name="PasswordBox" u:FormItem.Label="Пароль"
+                         Classes="RevealPasswordButton"/>
+                <Grid ColumnDefinitions="*, Auto" Margin="0,0,0,0" ShowGridLines="False">
+                    <CheckBox Name="RememberMeCheckBox" Content="Запомнить меня" FontSize="15" />
+                    <HyperlinkButton Grid.Column="1" FontSize="14" FontWeight="SemiBold" Content="Забыли пароль?"/>
+                </Grid>
+                <Button Content="Войти" Margin="0,0,0,0" Click="LoginButton_OnClick" HorizontalAlignment="Stretch"
+                        Theme="{StaticResource SolidButton}" Padding="10"/>
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Spacing="10">
+                    <TextBlock Text="Нет аккаунта?" Foreground="{StaticResource TextSecondary}" FontSize="15"
+                               VerticalAlignment="Center" />
+                    <HyperlinkButton Content="Зарегистрироваться" FontSize="15" FontWeight="SemiBold"
+                            Click="RegisterButton_OnClick" />
+                </StackPanel>
+            </u:Form>
+        </StackPanel>
+    </Border>
+</UserControl>

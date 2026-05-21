@@ -1,0 +1,82 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:icons="clr-namespace:Material.Icons.Avalonia;assembly=Material.Icons.Avalonia"
+             mc:Ignorable="d" d:DesignWidth="1600" d:DesignHeight="900"
+             x:Class="FlightsBookingX.Views.Menu.MenuView">
+    <Grid RowDefinitions="Auto, *">
+        <Border Grid.Row="0" Background="{DynamicResource BgCard}" Height="70" Padding="30,0"
+                BoxShadow="0 4 10 0 #10000000">
+            <Grid ColumnDefinitions="Auto, *, Auto">
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Spacing="10">
+                    <icons:MaterialIcon Kind="Airplane" Height="30" Foreground="{DynamicResource PrimaryColor}" />
+                    <TextBlock Text="FlightsBooking" FontSize="20" FontWeight="Bold" VerticalAlignment="Center"
+                               Foreground="{DynamicResource BrandDark}" />
+                </StackPanel>
+
+                <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="15" VerticalAlignment="Center">
+                    <HyperlinkButton Name="AdminPanelButton" IsVisible="True" Margin="0,0,10,0"
+                                     VerticalAlignment="Center"
+                                     Click="AdminPanelButton_OnClick">
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <icons:MaterialIcon Kind="ShieldAccount" Height="25" />
+                            <TextBlock Text="Админ-панель" VerticalAlignment="Center" FontWeight="Bold"
+                                       Foreground="{DynamicResource PrimaryColor}" />
+                        </StackPanel>
+                    </HyperlinkButton>
+
+                    <StackPanel VerticalAlignment="Center">
+                        <ToggleButton Name="UserPopupButton" Classes="Link">
+                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                <icons:MaterialIcon Kind="Account" Height="25" />
+                                <TextBlock Name="PersonalCabinetBlock" Text="Личный кабинет" VerticalAlignment="Center"
+                                           FontWeight="SemiBold" />
+                            </StackPanel>
+                        </ToggleButton>
+
+                        <!-- Поменять на Drawer и перенести в него кнопку выхода -->
+                        <Popup IsOpen="{Binding #UserPopupButton.IsChecked, Mode=TwoWay}"
+                               PlacementTarget="{Binding #UserPopupButton}"
+                               Placement="Bottom"
+                               IsLightDismissEnabled="True"
+                               Width="300">
+
+                            <Border Name="PopupContent"
+                                    Background="{DynamicResource BgCard}"
+                                    Padding="15"
+                                    CornerRadius="8"
+                                    BoxShadow="0 4 12 0 #20000000"
+                                    Margin="0,5,0,0">
+                                <StackPanel Spacing="10">
+                                    <TextBlock Text="Профиль" FontWeight="Bold" />
+
+                                    <Separator Height="1" Background="{DynamicResource BgInput}" Margin="0, 6" />
+
+                                    <Button Name="EditProfile" Classes="Link">
+                                        <StackPanel Orientation="Horizontal" Spacing="8">
+                                            <TextBlock Text="Редактировать профиль" VerticalAlignment="Center"
+                                                       FontWeight="SemiBold" />
+                                        </StackPanel>
+                                    </Button>
+
+                                    <Button Name="ShowTickets" Classes="Link" Click="ShowTickets_OnClick">
+                                        <StackPanel Orientation="Horizontal" Spacing="8">
+                                            <TextBlock Text="Забронированные билеты" VerticalAlignment="Center"
+                                                       FontWeight="SemiBold" />
+                                        </StackPanel>
+                                    </Button>
+                                </StackPanel>
+
+                            </Border>
+                        </Popup>
+                    </StackPanel>
+                    <Rectangle Width="1" Height="24" Fill="{DynamicResource BgInput}" Margin="5,0" />
+                    <HyperlinkButton Classes="Danger" Click="LogoutButton_OnClick" VerticalAlignment="Center">
+                        <TextBlock Text="Выйти" FontWeight="SemiBold" Foreground="#fc725a"/>
+                    </HyperlinkButton>
+                </StackPanel>
+            </Grid>
+        </Border>
+    </Grid>
+</UserControl>
