@@ -1,0 +1,197 @@
+<ContentPage xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:avalonia="clr-namespace:Material.Icons.Avalonia;assembly=Material.Icons.Avalonia"
+             xmlns:models="clr-namespace:Shared.Dtos;assembly=Shared"
+             xmlns:u="https://irihi.tech/ursa"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             x:Class="FlightsBookingX.Views.Admin.Pages.FlightsAdminPage"
+             Header="Рейсы">
+    <ContentPage.Icon>
+        <avalonia:MaterialIcon Kind="AirplaneTakeoff" />
+    </ContentPage.Icon>
+    <Grid RowDefinitions="Auto, *, Auto">
+        <Border Grid.Row="0" Margin="30 30 30 0" Background="{DynamicResource BgCard}" Padding="25"
+                CornerRadius="12"
+                BoxShadow="0 2 8 0 #08000000">
+            <Grid ColumnDefinitions="*,*,*,*">
+                <TextBlock Grid.Column="0" Name="TotalFlightsBlock" Classes="label" FontSize="20"
+                           HorizontalAlignment="Center" VerticalAlignment="Center" />
+                <u:IconButton Grid.Column="3" Content="Добавить рейс"
+                              HorizontalAlignment="Center"
+                              VerticalAlignment="Center">
+                    <u:IconButton.Icon>
+                        <avalonia:MaterialIcon Kind="PlusBold" Width="16" Height="16" />
+                    </u:IconButton.Icon>
+                </u:IconButton>
+            </Grid>
+        </Border>
+
+
+        <u:LoadingContainer Grid.Row="1" Name="LoadingContainer" HorizontalAlignment="Stretch"
+                            VerticalAlignment="Stretch"
+                            HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch"
+                            Margin="30 30 30 20" CornerRadius="20" ClipToBounds="True">
+            <Border CornerRadius="20" ClipToBounds="True"
+                    Background="{DynamicResource BgInput}">
+                <ScrollViewer>
+                    <ItemsControl Name="FlightsControl" Padding="10">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <StackPanel Spacing="10" />
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="models:FlightDto">
+                                <Border Background="{DynamicResource BgCard}"
+                                        CornerRadius="12"
+                                        Padding="20"
+                                        BoxShadow="0 2 5 0 #05000000">
+                                    <Grid ColumnDefinitions="360, *, 360, Auto">
+
+                                        <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                                            <TextBlock
+                                                Text="{Binding DepartureTime, StringFormat='{}{0:HH:mm}'}"
+                                                FontSize="24" FontWeight="Bold" />
+                                            <TextBlock Foreground="{DynamicResource TextSecondary}"
+                                                       FontSize="13">
+                                                <TextBlock.Text>
+                                                    <MultiBinding StringFormat="{}{0}, {1}">
+                                                        <Binding Path="FromAirport.Code" />
+                                                        <Binding Path="FromAirport.City.Name" />
+                                                    </MultiBinding>
+                                                </TextBlock.Text>
+                                            </TextBlock>
+                                            <TextBlock
+                                                Text="{Binding DepartureTime, StringFormat='{}{0:dd MMMM, ddd}'}"
+                                                FontSize="12" Foreground="{DynamicResource TextSecondary}" />
+                                        </StackPanel>
+
+                                        <StackPanel Grid.Column="1" VerticalAlignment="Center"
+                                                    HorizontalAlignment="Center">
+                                            <TextBlock
+                                                Text="{Binding OnTheWay, StringFormat='{}{0:h\\ч\\ m\\м} в пути'}"
+                                                FontSize="12" Foreground="{DynamicResource TextSecondary}"
+                                                HorizontalAlignment="Center" />
+
+                                            <Grid ColumnDefinitions="Auto, *, Auto" Width="227" Margin="0,8">
+
+                                                <avalonia:MaterialIcon
+                                                    Kind="AirplaneTakeoff"
+                                                    Width="24" Height="24"
+                                                    Foreground="{DynamicResource PrimaryColor}" />
+
+                                                <Grid Grid.Column="1" Margin="8,0">
+
+                                                    <Ellipse
+                                                        Width="6" Height="6"
+                                                        Fill="{DynamicResource PrimaryColor}"
+                                                        HorizontalAlignment="Left"
+                                                        VerticalAlignment="Center" />
+
+                                                    <Rectangle
+                                                        Height="2"
+                                                        Margin="12,0"
+                                                        HorizontalAlignment="Stretch">
+                                                        <Rectangle.Fill>
+                                                            <DrawingBrush
+                                                                TileMode="Tile"
+                                                                DestinationRect="0,0,12,2"
+                                                                SourceRect="0,0,12,2"
+                                                                Stretch="None">
+                                                                <DrawingBrush.Drawing>
+                                                                    <GeometryDrawing
+                                                                        Brush="{DynamicResource PrimaryColor}">
+                                                                        <GeometryDrawing.Geometry>
+                                                                            <RectangleGeometry Rect="0,0,8,2" />
+                                                                        </GeometryDrawing.Geometry>
+                                                                    </GeometryDrawing>
+                                                                </DrawingBrush.Drawing>
+                                                            </DrawingBrush>
+                                                        </Rectangle.Fill>
+                                                    </Rectangle>
+
+                                                    <Ellipse
+                                                        Width="6" Height="6"
+                                                        Fill="{DynamicResource PrimaryColor}"
+                                                        HorizontalAlignment="Right"
+                                                        VerticalAlignment="Center" />
+                                                </Grid>
+
+                                                <avalonia:MaterialIcon
+                                                    Grid.Column="2"
+                                                    Kind="AirplaneLanding"
+                                                    Width="24" Height="24"
+                                                    Foreground="{DynamicResource PrimaryColor}" />
+
+                                            </Grid>
+
+                                            <TextBlock FontSize="11"
+                                                       Foreground="{DynamicResource TextSecondary}"
+                                                       HorizontalAlignment="Center">
+                                                <TextBlock.Text>
+                                                    <MultiBinding StringFormat="Рейс: {0} • {1} {2}">
+                                                        <Binding Path="FlightNumber" />
+                                                        <Binding Path="Aircraft.Manufacturer" />
+                                                        <Binding Path="Aircraft.Model" />
+                                                    </MultiBinding>
+                                                </TextBlock.Text>
+                                            </TextBlock>
+                                        </StackPanel>
+
+                                        <StackPanel Grid.Column="2" VerticalAlignment="Center"
+                                                    HorizontalAlignment="Right">
+                                            <TextBlock Text="{Binding ArrivalTime, StringFormat='{}{0:HH:mm}'}"
+                                                       FontSize="24" FontWeight="Bold"
+                                                       HorizontalAlignment="Right" />
+                                            <TextBlock Foreground="{DynamicResource TextSecondary}"
+                                                       FontSize="13" HorizontalAlignment="Right">
+                                                <TextBlock.Text>
+                                                    <MultiBinding StringFormat="{}{0}, {1}">
+                                                        <Binding Path="ToAirport.Code" />
+                                                        <Binding Path="ToAirport.City.Name" />
+                                                    </MultiBinding>
+                                                </TextBlock.Text>
+                                            </TextBlock>
+                                            <TextBlock
+                                                Text="{Binding ArrivalTime, StringFormat='{}{0:dd MMMM, ddd}'}"
+                                                FontSize="12" Foreground="{DynamicResource TextSecondary}"
+                                                HorizontalAlignment="Right" />
+                                        </StackPanel>
+
+                                        <Border Grid.Column="3" Margin="30,0,0,0" Padding="20,0,0,0"
+                                                BorderBrush="{DynamicResource BgInput}" MinWidth="100"
+                                                BorderThickness="1,0,0,0">
+                                            <StackPanel VerticalAlignment="Center" Spacing="12">
+                                                <TextBlock
+                                                    Text="{Binding BasePrice, StringFormat='{}{0:N0} ₽'}"
+                                                    FontSize="20" FontWeight="Bold"
+                                                    Foreground="{DynamicResource BrandDark}"
+                                                    HorizontalAlignment="Center" />
+
+                                                <StackPanel Orientation="Horizontal" Spacing="8"
+                                                            HorizontalAlignment="Center">
+                                                    <Button Width="38" Height="38"
+                                                            Padding="0">
+                                                        <avalonia:MaterialIcon Kind="Pencil" Width="16" Height="16" />
+                                                    </Button>
+                                                    <Button Classes="Danger" Width="38" Height="38"
+                                                            Padding="0">
+                                                        <avalonia:MaterialIcon Kind="Delete" Width="16" Height="16" />
+                                                    </Button>
+                                                </StackPanel>
+                                            </StackPanel>
+                                        </Border>
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </ScrollViewer>
+            </Border>
+        </u:LoadingContainer>
+        <u:Pagination Name="Pagination" Grid.Row="2" HorizontalAlignment="Center" PageSize="10"
+                      CurrentPageChanged="Pagination_CurrentPageChanged" Margin="0 0 0 20" />
+    </Grid>
+</ContentPage>

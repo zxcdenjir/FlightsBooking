@@ -37,10 +37,6 @@
     </ItemGroup>
 
     <ItemGroup>
-      <Folder Include="Views\Admin\" />
-    </ItemGroup>
-
-    <ItemGroup>
-		<ProjectReference Include="..\..\Shared\Shared\Shared.csproj"/>
+		<ProjectReference Include="..\..\Shared\Shared\Shared.csproj" />
 	</ItemGroup>
 </Project>

@@ -2,10 +2,12 @@ using System;
 using System.Net.Http.Headers;
 using System.Net.Http.Json;
 using System.Threading.Tasks;
+using Avalonia.Controls.Notifications;
 using FlightsBookingX.Core;
 using FlightsBookingX.Core.Session;
 using Shared.Dtos;
 using Shared.Serialization;
+using Ursa.Controls;
 
 namespace FlightsBookingX.Services;
 

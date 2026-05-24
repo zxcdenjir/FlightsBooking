@@ -12,9 +12,6 @@
 		<Style Selector="u|FormItem">
 			<Setter Property="Margin" Value="0 0 0 6"/>
 		</Style>
-		<!--<Style Selector="TextBox /template/ DataValidationErrors">
-			<Setter Property="Theme" Value="{DynamicResource TooltipDataValidationErrors}" />
-		</Style>-->
 	</UserControl.Styles>
 
 	<Design.DataContext>

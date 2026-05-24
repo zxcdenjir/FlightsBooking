@@ -21,7 +21,7 @@ public static class AppState
     {
         HttpClient = new HttpClient
         {
-            BaseAddress = new Uri("https://localhost:7117/")
+            BaseAddress = new Uri("https://denjir-host.ru/FlightsBookingApi/")
         };
     }
 }

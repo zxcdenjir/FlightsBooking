@@ -1,0 +1,154 @@
+<ContentPage xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:models="clr-namespace:Shared.Dtos;assembly=Shared"
+             xmlns:u="https://irihi.tech/ursa"
+             xmlns:avalonia="clr-namespace:Material.Icons.Avalonia;assembly=Material.Icons.Avalonia"
+             xmlns:converters="clr-namespace:FlightsBookingX.Converters"
+             mc:Ignorable="d" d:DesignWidth="1600" d:DesignHeight="900"
+             x:Class="FlightsBookingX.Views.Admin.Pages.UsersAdminPage"
+             Header="Пользователи">
+    <ContentPage.Icon>
+        <avalonia:MaterialIcon Kind="User" />
+    </ContentPage.Icon>
+    <Grid RowDefinitions="Auto, *, Auto">
+        <Border Grid.Row="0" Margin="30 30 30 0" Background="{DynamicResource BgCard}" Padding="25"
+                CornerRadius="12"
+                BoxShadow="0 2 8 0 #08000000">
+            <Grid ColumnDefinitions="*,*,*,*">
+                <TextBlock Grid.Column="0" Name="TotalUsersBlock" Classes="label" FontSize="20"
+                           HorizontalAlignment="Center" VerticalAlignment="Center" />
+                <TextBlock Grid.Column="1" Name="TotalAdminsBlock" Classes="label" FontSize="20"
+                           HorizontalAlignment="Center" VerticalAlignment="Center" />
+                <TextBlock Grid.Column="2" Name="TotalClientsBlock" Classes="label" FontSize="20"
+                           HorizontalAlignment="Center" VerticalAlignment="Center" />
+                <u:IconButton Grid.Column="3" Content="Добавить пользователя"
+                              HorizontalAlignment="Center"
+                              VerticalAlignment="Center">
+                    <u:IconButton.Icon>
+                        <avalonia:MaterialIcon Kind="AccountAdd" Width="16" Height="16" />
+                    </u:IconButton.Icon>
+                </u:IconButton>
+            </Grid>
+        </Border>
+
+        <u:LoadingContainer Grid.Row="1" Name="LoadingContainer" HorizontalAlignment="Stretch"
+                            VerticalAlignment="Stretch"
+                            HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch"
+                            Margin="30 30 30 20" CornerRadius="20" ClipToBounds="True">
+            <u:LoadingContainer.Styles>
+                <Style Selector="u|LoadingIcon">
+                    <Setter Property="Classes.Large" Value="True" />
+                </Style>
+            </u:LoadingContainer.Styles>
+            <Border CornerRadius="20" ClipToBounds="True"
+                    Background="{DynamicResource BgInput}">
+                <ScrollViewer>
+                    <ItemsControl Name="ItemsControl" Padding="10">
+                        <ItemsControl.Resources>
+                            <converters:StringToClassConverter x:Key="StringToClassConverter" />
+                        </ItemsControl.Resources>
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <StackPanel Spacing="10" />
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="models:UserDto">
+                                <Border Background="{DynamicResource BgCard}"
+                                        CornerRadius="12"
+                                        Padding="20"
+                                        BoxShadow="0 2 5 0 #05000000">
+                                    <Grid ColumnDefinitions="Auto, *, Auto, Auto">
+                                        <u:Avatar Grid.Column="0"
+                                                  Width="50"
+                                                  Height="50"
+                                                  VerticalAlignment="Center"
+                                                  HorizontalAlignment="Center"
+                                                  Content="{Binding AvatarContent}"
+                                                  Classes.Red="{Binding AvatarClasses, Converter={StaticResource StringToClassConverter}, ConverterParameter=Red}"
+                                                  Classes.Pink="{Binding AvatarClasses, Converter={StaticResource StringToClassConverter}, ConverterParameter=Pink}"
+                                                  Classes.Violet="{Binding AvatarClasses, Converter={StaticResource StringToClassConverter}, ConverterParameter=Violet}"
+                                                  Classes.Indigo="{Binding AvatarClasses, Converter={StaticResource StringToClassConverter}, ConverterParameter=Indigo}"
+                                                  Classes.Blue="{Binding AvatarClasses, Converter={StaticResource StringToClassConverter}, ConverterParameter=Blue}"
+                                                  Classes.LightBlue="{Binding AvatarClasses, Converter={StaticResource StringToClassConverter}, ConverterParameter=LightBlue}"
+                                                  Classes.Cyan="{Binding AvatarClasses, Converter={StaticResource StringToClassConverter}, ConverterParameter=Cyan}"
+                                                  Classes.Teal="{Binding AvatarClasses, Converter={StaticResource StringToClassConverter}, ConverterParameter=Teal}"
+                                                  Classes.Green="{Binding AvatarClasses, Converter={StaticResource StringToClassConverter}, ConverterParameter=Green}"
+                                                  Classes.LightGreen="{Binding AvatarClasses, Converter={StaticResource StringToClassConverter}, ConverterParameter=LightGreen}"
+                                                  Classes.Lime="{Binding AvatarClasses, Converter={StaticResource StringToClassConverter}, ConverterParameter=Lime}"
+                                                  Classes.Yellow="{Binding AvatarClasses, Converter={StaticResource StringToClassConverter}, ConverterParameter=Yellow}"
+                                                  Classes.Amber="{Binding AvatarClasses, Converter={StaticResource StringToClassConverter}, ConverterParameter=Amber}"
+                                                  Classes.Orange="{Binding AvatarClasses, Converter={StaticResource StringToClassConverter}, ConverterParameter=Orange}">
+                                        </u:Avatar>
+
+                                        <StackPanel Grid.Column="1" Margin="20,0" VerticalAlignment="Center"
+                                                    Spacing="5">
+                                            <TextBlock FontWeight="Bold" FontSize="18">
+                                                <TextBlock.Text>
+                                                    <MultiBinding StringFormat="{}{0} {1} {2}">
+                                                        <Binding Path="SecondName" />
+                                                        <Binding Path="FirstName" />
+                                                        <Binding Path="MiddleName" />
+                                                    </MultiBinding>
+                                                </TextBlock.Text>
+                                            </TextBlock>
+
+                                            <StackPanel Orientation="Horizontal" Spacing="15">
+                                                <TextBlock Text="{Binding PhoneNumber}"
+                                                           FontSize="13"
+                                                           Foreground="{DynamicResource TextSecondary}" />
+                                                <TextBlock Text="•"
+                                                           Foreground="{DynamicResource TextSecondary}" />
+                                                <TextBlock Text="{Binding Email}"
+                                                           FontSize="13"
+                                                           Foreground="{DynamicResource PrimaryColor}"
+                                                           FontWeight="Medium" />
+                                            </StackPanel>
+                                        </StackPanel>
+
+                                        <StackPanel Grid.Column="2" VerticalAlignment="Center"
+                                                    Margin="0,0,20,0" Spacing="2">
+                                            <TextBlock Text="{Binding PassportData}"
+                                                       FontSize="12"
+                                                       HorizontalAlignment="Right"
+                                                       Foreground="{DynamicResource TextSecondary}" />
+                                            <TextBlock
+                                                Text="{Binding DateOfBirth, StringFormat='{}{0:dd.MM.yyyy}'}"
+                                                FontSize="12"
+                                                HorizontalAlignment="Right"
+                                                Foreground="{DynamicResource TextSecondary}" />
+                                        </StackPanel>
+
+                                        <StackPanel Grid.Column="3" Orientation="Horizontal" Spacing="8"
+                                                    VerticalAlignment="Center">
+                                            <Button
+                                                Click="EditUserButton_OnClick"
+                                                Width="38" Height="38"
+                                                Padding="0"
+                                                ToolTip.Tip="Редактировать">
+                                                <avalonia:MaterialIcon Kind="Pencil" Width="16" Height="16" />
+                                            </Button>
+
+                                            <Button
+                                                Click="DeleteUserButton_OnClick"
+                                                Classes="Danger"
+                                                Width="38" Height="38"
+                                                Padding="0"
+                                                ToolTip.Tip="Удалить">
+                                                <avalonia:MaterialIcon Kind="Delete" Width="16" Height="16" />
+                                            </Button>
+                                        </StackPanel>
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </ScrollViewer>
+            </Border>
+        </u:LoadingContainer>
+        <u:Pagination Name="Pagination" Grid.Row="2" HorizontalAlignment="Center" PageSize="10"
+                      CurrentPageChanged="Pagination_CurrentPageChanged" Margin="0 0 0 20" />
+    </Grid>
+</ContentPage>

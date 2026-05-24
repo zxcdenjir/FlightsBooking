@@ -1,0 +1,96 @@
+<ContentPage xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:avalonia="clr-namespace:Material.Icons.Avalonia;assembly=Material.Icons.Avalonia"
+             xmlns:models="clr-namespace:Shared.Dtos;assembly=Shared"
+             xmlns:u="https://irihi.tech/ursa"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             x:Class="FlightsBookingX.Views.Admin.Pages.RolesAdminPage"
+             Header="Роли">
+    <ContentPage.Icon>
+        <avalonia:MaterialIcon Kind="AccountGroup" />
+    </ContentPage.Icon>
+
+    <Grid RowDefinitions="Auto, *">
+        <Border Grid.Row="0" Margin="30 30 30 0" Background="{DynamicResource BgCard}" Padding="25"
+                CornerRadius="12"
+                BoxShadow="0 2 8 0 #08000000">
+            <Grid ColumnDefinitions="*,*,*,*">
+                <TextBlock Grid.Column="0" Name="TotalRolesBlock" Classes="label" FontSize="20"
+                           HorizontalAlignment="Center" VerticalAlignment="Center" />
+                
+                <u:IconButton Grid.Column="3" Content="Добавить роль"
+                              HorizontalAlignment="Center"
+                              VerticalAlignment="Center">
+                    <u:IconButton.Icon>
+                        <avalonia:MaterialIcon Kind="PlusBold" Width="16" Height="16" />
+                    </u:IconButton.Icon>
+                </u:IconButton>
+            </Grid>
+        </Border>
+        <Border Grid.Row="1" Margin="30" CornerRadius="20" ClipToBounds="True"
+                Background="{DynamicResource BgInput}">
+            <ScrollViewer>
+                <ItemsControl Name="ItemsControl" Padding="10">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <StackPanel Spacing="10" />
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate x:DataType="models:UserRoleDto">
+                            <Border Background="{DynamicResource BgCard}"
+                                    CornerRadius="12"
+                                    Padding="20, 20"
+                                    BoxShadow="0 2 5 0 #05000000">
+                                <Grid ColumnDefinitions="Auto, *, Auto">
+
+                                    <Border Grid.Column="0"
+                                            Width="50"
+                                            Height="50"
+                                            CornerRadius="8"
+                                            Background="{DynamicResource BgInput}"
+                                            VerticalAlignment="Center">
+                                        <avalonia:MaterialIcon Kind="AccountGroup" Width="25" Height="25" Foreground="{DynamicResource PrimaryColor}"/>
+                                    </Border>
+
+                                    <StackPanel Grid.Column="1" Margin="15,0" VerticalAlignment="Center"
+                                                Spacing="2">
+                                        <TextBlock Text="{Binding Name}"
+                                                   FontWeight="Bold"
+                                                   FontSize="16" />
+                                        <TextBlock Text="{Binding Id, StringFormat='{}ID роли: {0}'}"
+                                                   FontSize="12"
+                                                   Foreground="{DynamicResource TextSecondary}" />
+                                    </StackPanel>
+
+                                    <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="8"
+                                                VerticalAlignment="Center">
+                                        <Button Width="36" Height="36"
+                                                Padding="0"
+                                                Click="EditRoleButton_OnClick"
+                                                ToolTip.Tip="Изменить название роли"
+                                                Tag="{Binding}">
+                                            <avalonia:MaterialIcon Kind="Pencil" Width="16" Height="16" />
+                                        </Button>
+
+                                        <Button Click="DeleteRoleButton_OnClick"
+                                                Classes="Danger"
+                                                Width="36" Height="36"
+                                                Padding="0"
+                                                ToolTip.Tip="Удалить роль"
+                                                Tag="{Binding}">
+                                            <avalonia:MaterialIcon Kind="Delete" Width="16" Height="16" />
+                                        </Button>
+                                    </StackPanel>
+
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </ScrollViewer>
+        </Border>
+    </Grid>
+</ContentPage>

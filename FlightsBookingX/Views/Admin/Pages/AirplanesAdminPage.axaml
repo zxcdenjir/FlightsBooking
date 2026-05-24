@@ -1,0 +1,122 @@
+<ContentPage xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:avalonia="clr-namespace:Material.Icons.Avalonia;assembly=Material.Icons.Avalonia"
+             xmlns:models="clr-namespace:Shared.Dtos;assembly=Shared"
+             xmlns:u="https://irihi.tech/ursa"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             x:Class="FlightsBookingX.Views.Admin.Pages.AirplanesAdminPage"
+             Header="Самолёты">
+    <ContentPage.Icon>
+        <avalonia:MaterialIcon Kind="Airplane" />
+    </ContentPage.Icon>
+    <Grid RowDefinitions="Auto, *, Auto">
+        <Border Grid.Row="0" Margin="30 30 30 0" Background="{DynamicResource BgCard}" Padding="25"
+                CornerRadius="12"
+                BoxShadow="0 2 8 0 #08000000">
+            <Grid ColumnDefinitions="*,*,*,*">
+                <TextBlock Grid.Column="0" Name="TotalAircraftsBlock" Classes="label" FontSize="20"
+                           HorizontalAlignment="Center" VerticalAlignment="Center" />
+                <u:IconButton Grid.Column="3" Content="Добавить самолёт"
+                              HorizontalAlignment="Center"
+                              VerticalAlignment="Center">
+                    <u:IconButton.Icon>
+                        <avalonia:MaterialIcon Kind="AirplanePlus" Width="16" Height="16" />
+                    </u:IconButton.Icon>
+                </u:IconButton>
+            </Grid>
+        </Border>
+
+        <u:LoadingContainer Grid.Row="1" Name="LoadingContainer" HorizontalAlignment="Stretch"
+                            VerticalAlignment="Stretch"
+                            HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch"
+                            Margin="30 30 30 20" CornerRadius="20" ClipToBounds="True">
+            <Border CornerRadius="20" ClipToBounds="True"
+                    Background="{DynamicResource BgInput}">
+                <ScrollViewer>
+                    <ItemsControl Name="AircraftsControl" Padding="10">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <StackPanel Spacing="10" />
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="models:AircraftDto">
+                                <Border Background="{DynamicResource BgCard}"
+                                        CornerRadius="12"
+                                        Padding="20"
+                                        BoxShadow="0 2 5 0 #05000000">
+                                    <Grid ColumnDefinitions="Auto, *, Auto, Auto">
+
+                                        <Border Grid.Column="0"
+                                                Width="50" Height="50"
+                                                CornerRadius="10"
+                                                Background="{DynamicResource BgInput}"
+                                                VerticalAlignment="Center">
+                                            <avalonia:MaterialIcon Kind="Airplane" Width="25" Height="25"
+                                                                   Foreground="{DynamicResource PrimaryColor}" />
+                                        </Border>
+
+                                        <StackPanel Grid.Column="1" Margin="20,0" VerticalAlignment="Center"
+                                                    Spacing="2">
+                                            <TextBlock Text="{Binding Model}"
+                                                       FontSize="18"
+                                                       FontWeight="Bold" />
+                                            <TextBlock Text="{Binding Manufacturer}"
+                                                       FontSize="13"
+                                                       Foreground="{DynamicResource TextSecondary}" />
+                                        </StackPanel>
+
+                                        <StackPanel Grid.Column="2" VerticalAlignment="Center"
+                                                    Margin="0,0,25,0">
+                                            <TextBlock Text="ВМЕСТИМОСТЬ"
+                                                       FontSize="10"
+                                                       FontWeight="SemiBold"
+                                                       Foreground="{DynamicResource TextSecondary}"
+                                                       HorizontalAlignment="Right" />
+                                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right"
+                                                        Spacing="5">
+                                                <TextBlock Text="{Binding SeatsCount}"
+                                                           FontSize="20"
+                                                           FontWeight="Heavy"
+                                                           Foreground="{DynamicResource BrandDark}" />
+                                                <avalonia:MaterialIcon Kind="CarSeat" Width="14" Height="14"
+                                                                       VerticalAlignment="Center"
+                                                                       Foreground="{DynamicResource TextSecondary}" />
+                                            </StackPanel>
+                                        </StackPanel>
+
+                                        <Border Grid.Column="3" Margin="10,0,0,0" Padding="20,0,0,0"
+                                                BorderBrush="{DynamicResource BgInput}"
+                                                BorderThickness="1,0,0,0">
+                                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center"
+                                                        Spacing="8">
+                                                <Button
+                                                    Click="EditAircraftButton_OnClick"
+                                                    Width="38" Height="38" Padding="0"
+                                                    ToolTip.Tip="Редактировать"
+                                                    Tag="{Binding}">
+                                                    <avalonia:MaterialIcon Kind="Pencil" Width="16" Height="16" />
+                                                </Button>
+                                                <Button Classes="Danger"
+                                                        Click="DeleteAircraftButton_OnClick"
+                                                        Width="38" Height="38" Padding="0"
+                                                        ToolTip.Tip="Удалить"
+                                                        Tag="{Binding}">
+                                                    <avalonia:MaterialIcon Kind="Delete" Width="16" Height="16" />
+                                                </Button>
+                                            </StackPanel>
+                                        </Border>
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </ScrollViewer>
+            </Border>
+        </u:LoadingContainer>
+        <u:Pagination Name="Pagination" Grid.Row="2" HorizontalAlignment="Center" PageSize="10"
+                      CurrentPageChanged="Pagination_CurrentPageChanged" Margin="0 0 0 20" />
+    </Grid>
+</ContentPage>

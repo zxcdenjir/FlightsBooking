@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Net.Http;
 using System.Net.Http.Headers;
 using System.Net.Http.Json;
@@ -66,6 +67,53 @@ public static class UserService
         }
     }
 
+    public static async Task<List<TicketDto>?> GetMyTickets()
+    {
+        try
+        {
+            var response = await AppState.HttpClient.GetAsync("User/myTickets");
+            var body = await response.Content.ReadAsStringAsync();
+
+            if (!response.IsSuccessStatusCode)
+            {
+                AppState.MainView?.ShowToast($"Ошибка {response.StatusCode}. {body}", NotificationType.Error);
+                return null;
+            }
+
+            var result = JsonSerializer.Deserialize(body, ApiJsonContext.Default.ListTicketDto);
+            return result;
+        }
+        catch (Exception ex)
+        {
+            AppState.MainView?.ShowToast($"Ошибка: {ex.InnerException?.Message ?? ex.Message}", NotificationType.Error);
+
+            return null;
+        }
+    }
+    
+    public static async Task<UsersForPageDto?> GetUsers(int page, int pageSize)
+    {
+        try
+        {
+            var response = await AppState.HttpClient.GetAsync($"User?page={page}&pageSize={pageSize}");
+            var body = await response.Content.ReadAsStringAsync();
+
+            if (!response.IsSuccessStatusCode)
+            {
+                AppState.MainView?.ShowToast($"Ошибка {response.StatusCode}. {body}", NotificationType.Error);
+                return null;
+            }
+
+            UsersForPageDto? result = JsonSerializer.Deserialize(body, ApiJsonContext.Default.UsersForPageDto);
+            return result;
+        }
+        catch (Exception ex)
+        {
+            AppState.MainView?.ShowToast($"Ошибка: {ex.InnerException?.Message ?? ex.Message}", NotificationType.Error);
+            return null;
+        }
+    }
+
     public static async Task<bool> IsApiAvailableAsync()
     {
         try
@@ -73,7 +121,7 @@ public static class UserService
             var response = await AppState.HttpClient.GetAsync("User/ping");
             return response.IsSuccessStatusCode;
         }
-        catch (Exception ex)
+        catch 
         {
             await OverlayMessageBox.ShowAsync(
                 "Не удалось установить соединение с сервером.\nПовторите попытку позже.",

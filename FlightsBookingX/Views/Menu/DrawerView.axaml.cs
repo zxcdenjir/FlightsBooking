@@ -12,24 +12,7 @@ namespace FlightsBookingX;
 
 public partial class DrawerView : UserControl
 {
-    private static readonly string[] AvatarClasses =
-    [
-        "Red",
-        "Pink",
-        "Purple",
-        "Violet",
-        "Indigo",
-        "Blue",
-        "LightBlue",
-        "Cyan",
-        "Teal",
-        "Green",
-        "LightGreen",
-        "Lime",
-        "Yellow",
-        "Amber",
-        "Orange"
-    ];
+    private StandardDrawerControl? _drawer;
 
     public DrawerView()
     {
@@ -40,44 +23,44 @@ public partial class DrawerView : UserControl
         Avatar.Content = AppState.CurrentUser?.FirstName.ToUpper().First().ToString() +
             AppState.CurrentUser?.SecondName.ToUpper().First().ToString();
 
-        Avatar.Classes.Clear();
-        Avatar.Classes.Add(GetAvatarClass(AppState.CurrentUser?.Id ?? 5));
-
         FullNameBlock.Text = AppState.CurrentUser?.FirstName + " " + AppState.CurrentUser?.SecondName;
         EmailBlock.Text = AppState.CurrentUser?.Email;
-    }
 
-    public static string GetAvatarClass(int userId)
-    {
-        return AvatarClasses[(userId - 1) % AvatarClasses.Length];
+        Loaded += (_, _) => _drawer = this.FindAncestorOfType<StandardDrawerControl>();
     }
 
     private async void LogoutButton_OnClick(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
     {
         await AuthService.LogoutAsync();
         AppState.CurrentUser = null!;
-        var drawer = this.FindAncestorOfType<StandardDrawerControl>();
-        drawer?.Close();
+        _drawer?.Close();
         AppState.MainView?.ShowWelcome();
     }
 
     private void ProfileButton_OnClick(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
     {
+        
     }
 
-    private void MyTicketsButton_OnClick(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
+    private async void MyTicketsButton_OnClick(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
     {
+        _drawer?.Close();
+        await AppState.MainView?.Nav.PushAsync(new UserTicketsView())!;
     }
 
     private void EditProfileButton_OnClick(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
     {
+
     }
 
-    private void AdminButton_Click(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
+    private async void AdminButton_Click(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
     {
+        _drawer?.Close();
+        await AppState.MainView?.Nav.PushAsync(new Views.Admin.AdminView())!;
     }
 
     private void AboutButton_Click(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
     {
+
     }
 }

@@ -1,0 +1,45 @@
+<TabbedPage xmlns="https://github.com/avaloniaui"
+            xmlns:avalonia="using:Material.Icons.Avalonia"
+            xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+            xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+            xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+            xmlns:pages="clr-namespace:FlightsBookingX.Views.Admin.Pages"
+            xmlns:u="https://irihi.tech/ursa"
+            mc:Ignorable="d" d:DesignWidth="1600" d:DesignHeight="900"
+            x:Class="FlightsBookingX.Views.Admin.AdminView"
+            Header="Админ-панель"
+            TabPlacement="Left">
+    <TabbedPage.PageTransition>
+        <PageSlide Duration="0:00:00.200" Orientation="Vertical" />
+    </TabbedPage.PageTransition>
+    <TabbedPage.Styles>
+        <Style Selector="TabItem">
+            <Setter Property="FontSize" Value="24" />
+            <Setter Property="VerticalContentAlignment" Value="70" />
+            <Setter Property="VerticalAlignment" Value="Stretch" />
+            <Setter Property="Width" Value="233" />
+        </Style>
+        <Style Selector="u|LoadingIcon">
+            <Setter Property="Classes.Large" Value="True" />
+        </Style>
+        <Style Selector="TabControl /template/ ItemsPresenter#PART_ItemsPresenter">
+            <Setter Property="VerticalAlignment" Value="Center" />
+        </Style>
+    </TabbedPage.Styles>
+
+    <pages:UsersAdminPage />
+
+    <pages:TicketsAdminPage />
+
+    <pages:RolesAdminPage />
+
+    <pages:FlightsAdminPage />
+
+    <pages:AirplanesAdminPage />
+
+    <pages:AirportsAdminPage />
+
+    <pages:CountriesAdminPage />
+
+    <pages:CitiesAdminPage />
+</TabbedPage>

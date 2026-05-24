@@ -1,4 +1,5 @@
 using Avalonia;
+using Avalonia.Layout;
 using Avalonia.Controls;
 using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Controls.Notifications;
@@ -10,11 +11,14 @@ using FlightsBookingX.Views.Menu;
 using Shared.Dtos;
 using System;
 using System.Threading.Tasks;
+using Avalonia.Media;
 using Ursa.Controls;
+using Material.Icons.Avalonia;
+using Material.Icons;
 
 namespace FlightsBookingX.Views;
 
-public partial class MainView : UrsaView
+public partial class MainView : UserControl
 {
     public WindowToastManager ToastManager { get; private set; } = null!;
 
@@ -22,6 +26,11 @@ public partial class MainView : UrsaView
     {
         InitializeComponent();
 
+        if (Platform.IsAndroid)
+        {
+            RootScaler.LayoutTransform = new ScaleTransform(0.5, 0.5);
+        }
+        
         DataContext = this;
 
         Loaded += async (_, _) =>
@@ -32,7 +41,6 @@ public partial class MainView : UrsaView
             {
                 MaxItems = 3
             };
-
             StartLoading();
 
             try
@@ -72,6 +80,8 @@ public partial class MainView : UrsaView
         };
     }
 
+    
+
     public void ShowToast(string message, NotificationType notificationType)
     {
         ToastManager.Show(
@@ -94,18 +104,18 @@ public partial class MainView : UrsaView
         LoadingContainer.IsLoading = false;
     }
 
-    public void ShowWelcome()
+    public async void ShowWelcome()
     {
-        MainPresenter.Content = new WelcomeView();
+        await Nav.ReplaceAsync(new WelcomeView());
     }
 
-    public void ShowMenu()
+    public async void ShowMenu()
     {
-        MainPresenter.Content = new MenuView();
+        await Nav.ReplaceAsync(new MenuView());
     }
 
-    public void ShowSeatSelection(FlightDto flight)
+    public async void ShowSeatSelection(FlightDto flight)
     {
-        MainPresenter.Content = new SeatSelectionView(flight);
+        await Nav.PushAsync(new SeatSelectionView(flight));
     }
 }

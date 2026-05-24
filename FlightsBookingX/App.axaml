@@ -46,6 +46,11 @@
 			<Setter Property="CornerRadius" Value="10"/>
 			<Setter Property="Padding" Value="12,10"/>
 		</Style>
+		
+		<Style Selector="u|IconButton">
+			<Setter Property="CornerRadius" Value="10"/>
+			<Setter Property="Padding" Value="12,10"/>
+		</Style>
 
 		<Style Selector="Button#PART_YesButton">
 			<Setter Property="CornerRadius" Value="6"/>
@@ -124,6 +129,34 @@
 
 		<Style Selector="u|Banner.Bordered /template/ Panel">
 			<Setter Property="VerticalAlignment" Value="Center"/>
+		</Style>
+
+		<Style Selector="NavigationPage:nav-bar-inset" >
+			<Setter Property="BarHeight" Value="70"/>
+
+			<Style Selector="^ /template/ Border#PART_NavigationBar">
+				<Setter Property="Background" Value="{DynamicResource BgCard}"/>
+				<Setter Property="Height" Value="70"/>
+				<Setter Property="Padding" Value="30 0"/>
+
+				<Style Selector="^ Button#PART_BackButton">
+					<Setter Property="VerticalAlignment" Value="Center"/>
+					<Setter Property="HorizontalAlignment" Value="Center"/>
+					<Setter Property="Width" Value="35"/>
+					<Setter Property="Height" Value="35"/>
+					<Setter Property="ToolTip.Tip" Value="Назад"/>
+				</Style>
+
+				<Style Selector="^ ContentPresenter#PART_Header">
+					<Setter Property="FontSize" Value="20"/>
+					<Setter Property="Foreground" Value="{DynamicResource BrandDark}"/>
+				</Style>
+
+				<Style Selector="^ Grid">
+					<Setter Property="Margin" Value="30 0"/>
+				</Style>
+			</Style>
+
 		</Style>
 
 	</Application.Styles>

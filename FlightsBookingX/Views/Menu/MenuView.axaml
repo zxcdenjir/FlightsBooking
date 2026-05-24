@@ -1,6 +1,7 @@
-<UserControl xmlns="https://github.com/avaloniaui"
+<ContentPage xmlns="https://github.com/avaloniaui"
 			 xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
 			 xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+			 xmlns:flightsbookingx="using:FlightsBookingX"
 			 xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
 			 xmlns:models="using:Shared.Dtos"
 			 xmlns:u="https://irihi.tech/ursa"
@@ -9,23 +10,16 @@
 			 xmlns:vm="using:FlightsBookingX.ViewModels"
 			 mc:Ignorable="d" d:DesignWidth="1600" d:DesignHeight="900"
 			 x:Class="FlightsBookingX.Views.Menu.MenuView"
-			 x:DataType="vm:MenuViewModel">
+			 x:DataType="vm:MenuViewModel"
+			 Header="FlightsBooking"
+			 NavigationPage.HasBackButton="False">
+	<NavigationPage.TopCommandBar>
+		<Button Click="OpenDrawerButton_Click" VerticalAlignment="Center" Padding="5">
+			<icons:MaterialIcon Kind="Menu" Foreground="{DynamicResource PrimaryColor}" Height="25"/>
+		</Button >
+	</NavigationPage.TopCommandBar>
+
 	<Grid RowDefinitions="Auto, *">
-		<Border Grid.Row="0" Background="{DynamicResource BgCard}" Height="70" Padding="30,0"
-				BoxShadow="0 4 10 0 #10000000">
-			<Grid ColumnDefinitions="Auto, *, Auto">
-				<StackPanel Orientation="Horizontal" VerticalAlignment="Center" Spacing="10">
-					<icons:MaterialIcon Kind="Airplane" Height="30" Foreground="{DynamicResource PrimaryColor}" />
-					<TextBlock Text="FlightsBooking" FontSize="20" FontWeight="Bold" VerticalAlignment="Center"
-							   Foreground="{DynamicResource BrandDark}" />
-				</StackPanel>
-
-				<Button Grid.Column="2" Click="OpenDrawerButton_Click" VerticalAlignment="Center" Padding="5">
-					<icons:MaterialIcon Kind="Menu" Foreground="{DynamicResource PrimaryColor}" Height="25"/>
-				</Button>
-			</Grid>
-		</Border>
-
 		<Grid Grid.Row="1" RowDefinitions="Auto,*" Margin="40 40 40 20" RowSpacing="30">
 			<Border Grid.Row="0" Background="{DynamicResource BgCard}" Padding="25" CornerRadius="12"
 					BoxShadow="0 2 8 0 #08000000">
@@ -151,58 +145,54 @@
 												Foreground="{DynamicResource TextSecondary}"
 												HorizontalAlignment="Center" />
 
-												<Grid ColumnDefinitions="Auto, *, Auto" Width="220" Margin="0,8">
+												<Grid ColumnDefinitions="Auto, *, Auto" Width="227" Margin="0,8">
 
 													<icons:MaterialIcon
-													Kind="AirplaneTakeoff"
-													Width="24" Height="24"
-													Foreground="{DynamicResource PrimaryColor}"/>
+														Kind="AirplaneTakeoff"
+														Width="24" Height="24"
+														Foreground="{DynamicResource PrimaryColor}" />
 
 													<Grid Grid.Column="1" Margin="8,0">
 
 														<Ellipse
-														Width="6" Height="6"
-														Fill="{DynamicResource PrimaryColor}"
-														HorizontalAlignment="Left"
-														VerticalAlignment="Center"/>
+															Width="6" Height="6"
+															Fill="{DynamicResource PrimaryColor}"
+															HorizontalAlignment="Left"
+															VerticalAlignment="Center" />
 
 														<Rectangle
-														Height="2"
-														Margin="6,0"
-														HorizontalAlignment="Stretch">
-
+															Height="2"
+															Margin="12,0"
+															HorizontalAlignment="Stretch">
 															<Rectangle.Fill>
 																<DrawingBrush
-																TileMode="Tile"
-																DestinationRect="0,0,12,2"
-																SourceRect="0,0,12,2"
-																Stretch="None">
-
+																	TileMode="Tile"
+																	DestinationRect="0,0,12,2"
+																	SourceRect="0,0,12,2"
+																	Stretch="None">
 																	<DrawingBrush.Drawing>
 																		<GeometryDrawing Brush="{DynamicResource PrimaryColor}">
 																			<GeometryDrawing.Geometry>
-																				<RectangleGeometry Rect="0,0,8,2"/>
+																				<RectangleGeometry Rect="0,0,8,2" />
 																			</GeometryDrawing.Geometry>
 																		</GeometryDrawing>
 																	</DrawingBrush.Drawing>
-
 																</DrawingBrush>
 															</Rectangle.Fill>
 														</Rectangle>
 
 														<Ellipse
-														Width="6" Height="6"
-														Fill="{DynamicResource PrimaryColor}"
-														HorizontalAlignment="Right"
-														VerticalAlignment="Center"/>
-
+															Width="6" Height="6"
+															Fill="{DynamicResource PrimaryColor}"
+															HorizontalAlignment="Right"
+															VerticalAlignment="Center" />
 													</Grid>
 
 													<icons:MaterialIcon
-													Grid.Column="2"
-													Kind="AirplaneLanding"
-													Width="24" Height="24"
-													Foreground="{DynamicResource PrimaryColor}"/>
+														Grid.Column="2"
+														Kind="AirplaneLanding"
+														Width="24" Height="24"
+														Foreground="{DynamicResource PrimaryColor}" />
 
 												</Grid>
 
@@ -287,4 +277,4 @@
 			</Grid>
 		</Grid>
 	</Grid>
-</UserControl>
+</ContentPage>

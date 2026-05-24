@@ -17,7 +17,7 @@ public class AndroidSessionStorage : ISessionStorage
     public Task<string?> LoadTokenAsync()
     {
         var token = Preferences.Get("jwt", null);
-        return Task.FromResult(token);
+        return Task.FromResult(token)!;
     }
 
     public Task ClearAsync()

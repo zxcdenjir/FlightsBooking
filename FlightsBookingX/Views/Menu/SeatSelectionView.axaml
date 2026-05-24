@@ -1,16 +1,15 @@
 <!-- FlightsBookingX/SeatSelectionView.axaml -->
-<UserControl xmlns="https://github.com/avaloniaui"
+<ContentPage xmlns="https://github.com/avaloniaui"
 			 xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
 			 xmlns:d="http://schemas.openxmlformats.org/expression/blend/2008"
 			 xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-             xmlns:u="https://irihi.tech/ursa"
+			 xmlns:u="https://irihi.tech/ursa"
 			 xmlns:viewmodels="using:FlightsBookingX.ViewModels"
-			 mc:Ignorable="d"
-			 d:DesignWidth="1600"
-			 d:DesignHeight="900"
+			 mc:Ignorable="d" d:DesignHeight="900"
 			 x:Class="FlightsBookingX.SeatSelectionView"
-			 x:DataType="viewmodels:SeatSelectionViewModel">
-	<UserControl.Styles>
+			 x:DataType="viewmodels:SeatSelectionViewModel"
+			 Header="Выбор места">
+	<ContentPage.Styles>
 		<Style Selector="ToggleButton.Availible">
 			<Setter Property="Background" Value="#2ecc71"/>
 			<Setter Property="BorderBrush" Value="#2ecc71"/>
@@ -35,20 +34,9 @@
 			<Setter Property="Background" Value="{DynamicResource PrimaryColor}"/>
 			<Setter Property="BorderBrush" Value="{DynamicResource PrimaryColor}"/>
 		</Style>
-	</UserControl.Styles>
-	<Grid RowDefinitions="Auto, *, Auto" Margin="25">
-		<StackPanel Grid.Row="0" Orientation="Horizontal" Spacing="15" Margin="0,0,0,20">
-			<Button Classes="Outline" Width="40" Height="40" Padding="0" Click="BackButton_OnClick">
-				<PathIcon Data="M20,11V13H8L13.5,18.5L12.08,19.92L4.16,12L12.08,4.08L13.5,5.5L8,11H20Z"
-						  Width="18"
-						  Height="18" />
-			</Button>
+	</ContentPage.Styles>
 
-			<TextBlock Text="Выбор места"
-					   FontSize="24"
-					   FontWeight="SemiBold"
-					   VerticalAlignment="Center" />
-		</StackPanel>
+	<Grid RowDefinitions="Auto, *, Auto" Margin="25">
 
 		<Grid Grid.Row="1" ColumnDefinitions="320, *" Margin="0,0,0,10">
 			<StackPanel Grid.Column="0" Spacing="15">
@@ -101,7 +89,7 @@
 						  CornerRadius="10"
 						  Padding="12"
 						  CanClose="True"
-						  FontSize="11" 
+						  FontSize="11"
 						  VerticalContentAlignment="Center">
 					Нажмите на место, чтобы выбрать его для покупки билета
 				</u:Banner>
@@ -117,6 +105,9 @@
 							BorderThickness="0">
 					<TabbedPage.Styles>
 						<Style Selector="TabbedPage /template/ TabControl#PART_TabControl /template/ ItemsPresenter#PART_ItemsPresenter">
+							<Setter Property="IsVisible" Value="{Binding IsUpperDeckVisible}"/>
+						</Style>
+						<Style Selector="TabbedPage /template/ TabControl#PART_TabControl /template/ Border#PART_BorderSeparator">
 							<Setter Property="IsVisible" Value="{Binding IsUpperDeckVisible}"/>
 						</Style>
 					</TabbedPage.Styles>
@@ -218,4 +209,4 @@
 			</Grid>
 		</Grid>
 	</Grid>
-</UserControl>
+</ContentPage>

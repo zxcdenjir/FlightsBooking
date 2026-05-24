@@ -9,7 +9,7 @@ using Ursa.Controls;
 
 namespace FlightsBookingX.Views.Authorization;
 
-public partial class WelcomeView : UserControl
+public partial class WelcomeView : ContentPage
 {
     private LoginView _loginView = null!;
     private RegistrationView _registrationView = null!;

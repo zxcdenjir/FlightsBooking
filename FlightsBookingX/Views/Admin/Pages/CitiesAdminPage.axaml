@@ -1,0 +1,108 @@
+<ContentPage xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:avalonia="clr-namespace:Material.Icons.Avalonia;assembly=Material.Icons.Avalonia"
+             xmlns:models="clr-namespace:Shared.Dtos;assembly=Shared"
+             xmlns:u="https://irihi.tech/ursa"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             x:Class="FlightsBookingX.Views.Admin.Pages.CitiesAdminPage"
+             Header="Города">
+    <ContentPage.Icon>
+        <avalonia:MaterialIcon Kind="CityVariant" />
+    </ContentPage.Icon>
+    <Grid RowDefinitions="Auto, *, Auto">
+        <Border Grid.Row="0" Margin="30 30 30 0" Background="{DynamicResource BgCard}" Padding="25"
+                CornerRadius="12"
+                BoxShadow="0 2 8 0 #08000000">
+            <Grid ColumnDefinitions="*,*,*,*">
+                <TextBlock Grid.Column="0" Name="TotalCitiesBlock" Classes="label" FontSize="20"
+                           HorizontalAlignment="Center" VerticalAlignment="Center" />
+                <u:IconButton Grid.Column="3" Content="Добавить город"
+                              HorizontalAlignment="Center"
+                              VerticalAlignment="Center">
+                    <u:IconButton.Icon>
+                        <avalonia:MaterialIcon Kind="PlusBold" Width="16" Height="16" />
+                    </u:IconButton.Icon>
+                </u:IconButton>
+            </Grid>
+        </Border>
+        <u:LoadingContainer Grid.Row="1" Name="LoadingContainer" HorizontalAlignment="Stretch"
+                            VerticalAlignment="Stretch"
+                            HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch"
+                            Margin="30 30 30 20" CornerRadius="20" ClipToBounds="True">
+            <Border CornerRadius="20" ClipToBounds="True"
+                    Background="{DynamicResource BgInput}">
+                <ScrollViewer>
+                    <ItemsControl Name="CitiesControl" Padding="10">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <StackPanel Spacing="10" />
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="models:CityDto">
+                                <Border Background="{DynamicResource BgCard}"
+                                        CornerRadius="12"
+                                        Padding="20"
+                                        BoxShadow="0 2 5 0 #05000000">
+                                    <Grid ColumnDefinitions="Auto, *, Auto, Auto">
+                                        <Border Grid.Column="0"
+                                                Width="50" Height="50"
+                                                CornerRadius="10"
+                                                Background="{DynamicResource BgInput}"
+                                                VerticalAlignment="Center">
+                                            <avalonia:MaterialIcon Kind="CityVariant" Width="25" Height="25"
+                                                                   Foreground="{DynamicResource PrimaryColor}"
+                                                                   VerticalAlignment="Center" />
+                                        </Border>
+
+                                        <StackPanel Grid.Column="1" Margin="20,0" VerticalAlignment="Center">
+                                            <TextBlock Text="{Binding Name}"
+                                                       FontSize="18"
+                                                       FontWeight="Bold" />
+                                        </StackPanel>
+
+                                        <StackPanel Grid.Column="2" VerticalAlignment="Center"
+                                                    Margin="0,0,20,0">
+                                            <TextBlock Text="ID ГОРОДА"
+                                                       FontSize="10"
+                                                       FontWeight="SemiBold"
+                                                       Foreground="{DynamicResource TextSecondary}"
+                                                       HorizontalAlignment="Right" />
+                                            <TextBlock Text="{Binding Id, StringFormat='{}#{0}'}"
+                                                       FontSize="18"
+                                                       FontWeight="Bold"
+                                                       Foreground="{DynamicResource BrandDark}"
+                                                       HorizontalAlignment="Right" />
+                                        </StackPanel>
+
+                                        <Border Grid.Column="3" Margin="10,0,0,0" Padding="20,0,0,0"
+                                                BorderBrush="{DynamicResource BgInput}"
+                                                BorderThickness="1,0,0,0">
+                                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center"
+                                                        Spacing="8">
+                                                <Button Width="38" Height="38" Padding="0"
+                                                        ToolTip.Tip="Изменить название">
+                                                    <avalonia:MaterialIcon Kind="Pencil" Width="16" Height="16" />
+                                                </Button>
+                                                <Button Classes="Danger"
+                                                        Width="38" Height="38" Padding="0"
+                                                        ToolTip.Tip="Удалить город">
+                                                    <avalonia:MaterialIcon Kind="Delete" Width="16" Height="16" />
+                                                </Button>
+                                            </StackPanel>
+                                        </Border>
+
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </ScrollViewer>
+            </Border>
+        </u:LoadingContainer>
+        <u:Pagination Name="Pagination" Grid.Row="2" HorizontalAlignment="Center" PageSize="10"
+                      CurrentPageChanged="Pagination_CurrentPageChanged" Margin="0 0 0 20" />
+    </Grid>
+</ContentPage>

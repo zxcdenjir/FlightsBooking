@@ -17,7 +17,7 @@ public static class MenuService
     {
         try
         {
-            var response = await AppState.HttpClient.GetAsync("Airport");
+            var response = await AppState.HttpClient.GetAsync("Airport/GetAllAirports");
             var body = await response.Content.ReadAsStringAsync();
 
             if (!response.IsSuccessStatusCode)

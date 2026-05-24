@@ -1,33 +1,55 @@
 <UserControl xmlns="https://github.com/avaloniaui"
-			 xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-			 xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-			 xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-			 xmlns:u="https://irihi.tech/ursa"
-			 xmlns:icons="clr-namespace:Material.Icons.Avalonia;assembly=Material.Icons.Avalonia"
-			 mc:Ignorable="d" Width="320" d:DesignHeight="900"
-			 x:Class="FlightsBookingX.DrawerView">
-	<UserControl.Styles>
-		<Style Selector="Button.drawer-item">
-			<Setter Property="Background" Value="Transparent"/>
-			<Setter Property="Padding" Value="12,10"/>
-			<Setter Property="CornerRadius" Value="10"/>
-		</Style>
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:u="https://irihi.tech/ursa"
+             xmlns:icons="clr-namespace:Material.Icons.Avalonia;assembly=Material.Icons.Avalonia"
+             xmlns:converters="clr-namespace:FlightsBookingX.Converters"
+             xmlns:core="clr-namespace:FlightsBookingX.Core"
+             xmlns:dtos="clr-namespace:Shared.Dtos;assembly=Shared"
+             mc:Ignorable="d" Width="320" d:DesignHeight="900"
+             x:Class="FlightsBookingX.DrawerView">
+    <UserControl.Styles>
+        <Style Selector="Button.drawer-item">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="Padding" Value="12,10" />
+            <Setter Property="CornerRadius" Value="10" />
+        </Style>
 
-		<Style Selector="Button.drawer-item:pointerover /template/ ContentPresenter">
-			<Setter Property="Background" Value="{DynamicResource BgInput}"/>
-		</Style>
+        <Style Selector="Button.drawer-item:pointerover /template/ ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource BgInput}" />
+        </Style>
 
-		<Style Selector="Button.drawer-item:pressed /template/ ContentPresenter">
-			<Setter Property="Background" Value="{DynamicResource BgInput}"/>
-			<Setter Property="Opacity" Value="0.7"/>
-		</Style>
-	</UserControl.Styles>
+        <Style Selector="Button.drawer-item:pressed /template/ ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource BgInput}" />
+            <Setter Property="Opacity" Value="0.7" />
+        </Style>
+    </UserControl.Styles>
+    <UserControl.Resources>
+        <converters:StringToClassConverter x:Key="StringToClassConverter" />
+    </UserControl.Resources>
 
-	<Grid RowDefinitions="Auto, *, Auto" >
-		<StackPanel Grid.Row="0" Spacing="12" Margin="0,12,0,24">
-			<u:Avatar Name="Avatar" Width="90" Height="90"
-					  HorizontalAlignment="Center" FontSize="30">
-				<!--<u:Avatar.HoverMask>
+    <Grid RowDefinitions="Auto, *, Auto" >
+        <StackPanel Grid.Row="0" Spacing="12" Margin="0,12,0,24" >
+            <u:Avatar Name="Avatar" Width="90" Height="90"
+                      HorizontalAlignment="Center" FontSize="30" x:DataType="dtos:UserDto"
+                      DataContext="{x:Static core:AppState.CurrentUser}"
+                      Classes.Red="{Binding AvatarClasses, Converter={StaticResource StringToClassConverter}, ConverterParameter=Red}"
+                      Classes.Pink="{Binding AvatarClasses, Converter={StaticResource StringToClassConverter}, ConverterParameter=Pink}"
+                      Classes.Violet="{Binding AvatarClasses, Converter={StaticResource StringToClassConverter}, ConverterParameter=Violet}"
+                      Classes.Indigo="{Binding AvatarClasses, Converter={StaticResource StringToClassConverter}, ConverterParameter=Indigo}"
+                      Classes.Blue="{Binding AvatarClasses, Converter={StaticResource StringToClassConverter}, ConverterParameter=Blue}"
+                      Classes.LightBlue="{Binding AvatarClasses, Converter={StaticResource StringToClassConverter}, ConverterParameter=LightBlue}"
+                      Classes.Cyan="{Binding AvatarClasses, Converter={StaticResource StringToClassConverter}, ConverterParameter=Cyan}"
+                      Classes.Teal="{Binding AvatarClasses, Converter={StaticResource StringToClassConverter}, ConverterParameter=Teal}"
+                      Classes.Green="{Binding AvatarClasses, Converter={StaticResource StringToClassConverter}, ConverterParameter=Green}"
+                      Classes.LightGreen="{Binding AvatarClasses, Converter={StaticResource StringToClassConverter}, ConverterParameter=LightGreen}"
+                      Classes.Lime="{Binding AvatarClasses, Converter={StaticResource StringToClassConverter}, ConverterParameter=Lime}"
+                      Classes.Yellow="{Binding AvatarClasses, Converter={StaticResource StringToClassConverter}, ConverterParameter=Yellow}"
+                      Classes.Amber="{Binding AvatarClasses, Converter={StaticResource StringToClassConverter}, ConverterParameter=Amber}"
+                      Classes.Orange="{Binding AvatarClasses, Converter={StaticResource StringToClassConverter}, ConverterParameter=Orange}">
+
+                <!--<u:Avatar.HoverMask>
 					<Border Opacity="0.6">
 						<Panel>
 							<Border Background="#16161A"
@@ -40,104 +62,104 @@
 						</Panel>
 					</Border>
 				</u:Avatar.HoverMask>-->
-			</u:Avatar>
+            </u:Avatar>
 
-			<SelectableTextBlock Name="FullNameBlock"
-								 Text="Иванов Иван Иванович"
-								 TextWrapping="Wrap"
-								 HorizontalAlignment="Center"
-								 FontWeight="Bold"
-								 FontSize="20"/>
+            <SelectableTextBlock Name="FullNameBlock"
+                                 Text="Иванов Иван Иванович"
+                                 TextWrapping="Wrap"
+                                 HorizontalAlignment="Center"
+                                 FontWeight="Bold"
+                                 FontSize="20" />
 
-			<TextBlock Name="EmailBlock"
-					   Text="ivan@mail.ru"
-					   HorizontalAlignment="Center"
-					   FontSize="13"
-					   Opacity="0.5"/>
+            <TextBlock Name="EmailBlock"
+                       Text="ivan@mail.ru"
+                       HorizontalAlignment="Center"
+                       FontSize="13"
+                       Opacity="0.5" />
 
-		</StackPanel>
+        </StackPanel>
 
-		<Rectangle Grid.Row="0" Height="1"
-				   Fill="{DynamicResource BgInput}"
-				   VerticalAlignment="Bottom"/>
+        <Rectangle Grid.Row="0" Height="1"
+                   Fill="{DynamicResource BgInput}"
+                   VerticalAlignment="Bottom" />
 
-		<StackPanel Grid.Row="1" Spacing="8" Margin="0,16,0,0">
+        <StackPanel Grid.Row="1" Spacing="8" Margin="0,16,0,0">
 
-			<Button Name="TicketsButton"
-					Click="MyTicketsButton_OnClick"
-					HorizontalAlignment="Stretch"
-					HorizontalContentAlignment="Left"
-					Classes="drawer-item">
-				<StackPanel Orientation="Horizontal" Spacing="14">
-					<icons:MaterialIcon Kind="TicketConfirmationOutline"
-										Width="22" Height="22"
-										Foreground="{DynamicResource PrimaryColor}"/>
-					<TextBlock Text="Мои билеты" VerticalAlignment="Center" FontSize="15"/>
-				</StackPanel>
-			</Button>
+            <Button Name="TicketsButton"
+                    Click="MyTicketsButton_OnClick"
+                    HorizontalAlignment="Stretch"
+                    HorizontalContentAlignment="Left"
+                    Classes="drawer-item">
+                <StackPanel Orientation="Horizontal" Spacing="14">
+                    <icons:MaterialIcon Kind="TicketConfirmationOutline"
+                                        Width="22" Height="22"
+                                        Foreground="{DynamicResource PrimaryColor}" />
+                    <TextBlock Text="Мои билеты" VerticalAlignment="Center" FontSize="15" />
+                </StackPanel>
+            </Button>
 
-			<Button Name="EditProfileButton"
-					Click="EditProfileButton_OnClick"
-					HorizontalAlignment="Stretch"
-					HorizontalContentAlignment="Left"
-					Classes="drawer-item">
-				<StackPanel Orientation="Horizontal" Spacing="14">
-					<icons:MaterialIcon Kind="AccountEditOutline"
-										Width="22" Height="22"
-										Foreground="{DynamicResource PrimaryColor}"/>
-					<TextBlock Text="Редактировать профиль" VerticalAlignment="Center" FontSize="15"/>
-				</StackPanel>
-			</Button>
+            <Button Name="EditProfileButton"
+                    Click="EditProfileButton_OnClick"
+                    HorizontalAlignment="Stretch"
+                    HorizontalContentAlignment="Left"
+                    Classes="drawer-item">
+                <StackPanel Orientation="Horizontal" Spacing="14">
+                    <icons:MaterialIcon Kind="AccountEditOutline"
+                                        Width="22" Height="22"
+                                        Foreground="{DynamicResource PrimaryColor}" />
+                    <TextBlock Text="Редактировать профиль" VerticalAlignment="Center" FontSize="15" />
+                </StackPanel>
+            </Button>
 
-			<Button Name="AboutButton"
-					Click="AboutButton_Click"
-					HorizontalAlignment="Stretch"
-					HorizontalContentAlignment="Left"
-					Classes="drawer-item">
-				<StackPanel Orientation="Horizontal" Spacing="14">
-					<icons:MaterialIcon Kind="InformationOutline"
-										Width="22" Height="22"
-										Foreground="{DynamicResource PrimaryColor}"/>
-					<TextBlock Text="О приложении" VerticalAlignment="Center" FontSize="15"/>
-				</StackPanel>
-			</Button>
+            <Button Name="AboutButton"
+                    Click="AboutButton_Click"
+                    HorizontalAlignment="Stretch"
+                    HorizontalContentAlignment="Left"
+                    Classes="drawer-item">
+                <StackPanel Orientation="Horizontal" Spacing="14">
+                    <icons:MaterialIcon Kind="InformationOutline"
+                                        Width="22" Height="22"
+                                        Foreground="{DynamicResource PrimaryColor}" />
+                    <TextBlock Text="О приложении" VerticalAlignment="Center" FontSize="15" />
+                </StackPanel>
+            </Button>
 
-			<Button
-			IsVisible="false"
-			Click="AdminButton_Click"
-			Name="AdminButton"
-			HorizontalAlignment="Stretch"
-			HorizontalContentAlignment="Left"
-			Classes="drawer-item">
-				<StackPanel Orientation="Horizontal" Spacing="14">
-					<icons:MaterialIcon Kind="ShieldAccountOutline"
-										Width="22" Height="22"
-										Foreground="{DynamicResource PrimaryColor}"/>
-					<TextBlock Text="Админ-панель" VerticalAlignment="Center" FontSize="15"/>
-				</StackPanel>
-			</Button>
+            <Button
+                IsVisible="false"
+                Click="AdminButton_Click"
+                Name="AdminButton"
+                HorizontalAlignment="Stretch"
+                HorizontalContentAlignment="Left"
+                Classes="drawer-item">
+                <StackPanel Orientation="Horizontal" Spacing="14">
+                    <icons:MaterialIcon Kind="ShieldAccountOutline"
+                                        Width="22" Height="22"
+                                        Foreground="{DynamicResource PrimaryColor}" />
+                    <TextBlock Text="Админ-панель" VerticalAlignment="Center" FontSize="15" />
+                </StackPanel>
+            </Button>
 
-		</StackPanel>
+        </StackPanel>
 
-		<StackPanel Grid.Row="2" Spacing="8" VerticalAlignment="Bottom">
-			<Rectangle Height="1" Fill="{DynamicResource BgInput}" Margin="0,0,0,8"/>
+        <StackPanel Grid.Row="2" Spacing="8" VerticalAlignment="Bottom">
+            <Rectangle Height="1" Fill="{DynamicResource BgInput}" Margin="0,0,0,8" />
 
-			<Button Name="LogoutButton"
-					Click="LogoutButton_OnClick"
-					HorizontalAlignment="Stretch"
-					HorizontalContentAlignment="Left"
-					Classes="drawer-item">
-				<StackPanel Orientation="Horizontal" Spacing="14">
-					<icons:MaterialIcon Kind="LogoutVariant"
-										Width="22" Height="22"
-										Foreground="#E05555"/>
-					<TextBlock Text="Выйти из аккаунта"
-							   Foreground="#E05555"
-							   VerticalAlignment="Center"
-							   FontSize="15"/>
-				</StackPanel>
-			</Button>
-		</StackPanel>
-	</Grid>
+            <Button Name="LogoutButton"
+                    Click="LogoutButton_OnClick"
+                    HorizontalAlignment="Stretch"
+                    HorizontalContentAlignment="Left"
+                    Classes="drawer-item">
+                <StackPanel Orientation="Horizontal" Spacing="14">
+                    <icons:MaterialIcon Kind="LogoutVariant"
+                                        Width="22" Height="22"
+                                        Foreground="#E05555" />
+                    <TextBlock Text="Выйти из аккаунта"
+                               Foreground="#E05555"
+                               VerticalAlignment="Center"
+                               FontSize="15" />
+                </StackPanel>
+            </Button>
+        </StackPanel>
+    </Grid>
 
 </UserControl>

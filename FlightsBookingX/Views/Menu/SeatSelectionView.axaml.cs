@@ -1,4 +1,3 @@
-// FlightsBookingX/SeatSelectionView.axaml.cs
 using Avalonia.Controls;
 using Avalonia.Controls.Notifications;
 using Avalonia.Interactivity;
@@ -8,11 +7,12 @@ using FlightsBookingX.ViewModels;
 using Shared.Dtos;
 using System.Collections.Generic;
 using System.Linq;
+using Avalonia.Threading;
 using Ursa.Controls;
 
 namespace FlightsBookingX;
 
-public partial class SeatSelectionView : UserControl
+public partial class SeatSelectionView : ContentPage
 {
     public SeatSelectionView()
     {
@@ -25,36 +25,55 @@ public partial class SeatSelectionView : UserControl
         DataContext = new SeatSelectionViewModel(flight);
     }
 
-    private async void BackButton_OnClick(object? sender, RoutedEventArgs e)
+    /*protected override async void OnNavigatingFrom(NavigatingFromEventArgs e)
     {
-        if (!(DataContext as SeatSelectionViewModel)!.AllSeats.Any(s => s.IsSelected && s.IsSelectable))
+        base.OnNavigatingFrom(e);
+
+        var vm = DataContext as SeatSelectionViewModel;
+
+        if (vm == null)
+            return;
+
+        bool hasSelection = vm.AllSeats.Any(s => s.IsSelected && s.IsSelectable);
+
+        if (!hasSelection)
         {
-            AppState.MainView?.ShowMenu();
             return;
         }
 
+        e.Cancel = true;
+
         var result = await OverlayMessageBox.ShowAsync(
-            "Вы уверенты, что хотите покинуть эту страницу?", 
-            "Внимание", 
+            "Вы уверены, что хотите покинуть эту страницу?",
+            "Внимание",
             null,
             MessageBoxIcon.Warning,
             MessageBoxButton.YesNo);
 
         if (result == MessageBoxResult.Yes)
         {
-            AppState.MainView?.ShowMenu();
+            e.Cancel = false;
+            await Dispatcher.UIThread.InvokeAsync(async () =>
+            {
+                await Navigation!.PopAsync();
+            });
         }
-    }
+        else
+        {
+            e.Cancel = true;
+            
+        }
+    }*/
 
     private async void BookTicketsButton_OnClick(object? sender, RoutedEventArgs e)
     {
         var newTickets = (DataContext as SeatSelectionViewModel)!.GetSelectedTickets();
 
-        if (newTickets != null && newTickets.Count > 0)
+        if (newTickets.Count > 0)
         {
             await SeatSelectionService.PostRangeTickets(newTickets);
-            AppState.MainView?.ShowMenu();
-        }            
+            await Navigation!.PopAsync();
+        }
         else
             AppState.MainView?.ShowToast("Выберите место", NotificationType.Information);
     }

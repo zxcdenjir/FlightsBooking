@@ -1,31 +1,33 @@
-<u:UrsaView xmlns="https://github.com/avaloniaui"
-			xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-			xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-			xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-			xmlns:u="https://irihi.tech/ursa"
-			xmlns:views="clr-namespace:FlightsBookingX.Views"
-			mc:Ignorable="d" d:DesignWidth="1600" d:DesignHeight="900"
-			x:Class="FlightsBookingX.Views.MainView"
-			x:DataType="views:MainView"
-			x:CompileBindings="False">
-	
-
-	<u:OverlayDialogHost Name="OverlayDialogHost">
-		<Grid>
-			<u:LoadingContainer
-			Name="LoadingContainer"
-			LoadingMessage="Загрузка..."
-			Width="{Binding #OverlayDialogHost.Bounds.Width}"
-			Height="{Binding #OverlayDialogHost.Bounds.Height}"
-			HorizontalContentAlignment="Stretch"
-			VerticalContentAlignment="Stretch">
-				<TransitioningContentControl
-				Name="MainPresenter">
-					<TransitioningContentControl.PageTransition>
-						<CrossFade Duration="0:00:00.250" />
-					</TransitioningContentControl.PageTransition>
-				</TransitioningContentControl>
-			</u:LoadingContainer>
-		</Grid>
-	</u:OverlayDialogHost>
-</u:UrsaView>
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:u="https://irihi.tech/ursa"
+             xmlns:views="clr-namespace:FlightsBookingX.Views"
+             mc:Ignorable="d" d:DesignWidth="1600" d:DesignHeight="900"
+             x:Class="FlightsBookingX.Views.MainView"
+             x:DataType="views:MainView"
+             HorizontalAlignment="Stretch"
+             VerticalAlignment="Stretch">
+    <LayoutTransformControl x:Name="RootScaler"
+                            HorizontalAlignment="Stretch"
+                            VerticalAlignment="Stretch">
+        <u:OverlayDialogHost Name="OverlayDialogHost">
+            <Grid>
+                <u:LoadingContainer
+                    Name="LoadingContainer"
+                    LoadingMessage="Загрузка..."
+                    Width="{Binding #OverlayDialogHost.Bounds.Width}"
+                    Height="{Binding #OverlayDialogHost.Bounds.Height}"
+                    HorizontalContentAlignment="Stretch"
+                    VerticalContentAlignment="Stretch">
+                    <NavigationPage x:Name="Nav">
+                        <NavigationPage.PageTransition>
+                            <CrossFade Duration="0:00:00.200" />
+                        </NavigationPage.PageTransition>
+                    </NavigationPage>
+                </u:LoadingContainer>
+            </Grid>
+        </u:OverlayDialogHost>
+    </LayoutTransformControl>
+</UserControl>

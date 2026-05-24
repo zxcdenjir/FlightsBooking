@@ -20,7 +20,7 @@ using Ursa.Controls.Options;
 
 namespace FlightsBookingX.Views.Menu;
 
-public partial class MenuView : UserControl
+public partial class MenuView : ContentPage
 {
     private List<FlightDto> _flightsOnPage = [];
     private bool _isSearching = false;
@@ -31,9 +31,10 @@ public partial class MenuView : UserControl
         InitializeComponent();
         DataContext = new MenuViewModel();
         FlightsItemsControl.ItemsSource = _flightsOnPage;
+        
         Loaded += async (_, _) => await LoadAsync();
     }
-
+    
     private async Task LoadAsync()
     {
         var airports = await MenuService.GetAirports();

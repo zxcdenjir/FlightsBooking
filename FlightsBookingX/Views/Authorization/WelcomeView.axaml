@@ -1,9 +1,11 @@
-<UserControl xmlns="https://github.com/avaloniaui"
+<ContentPage xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              mc:Ignorable="d" d:DesignWidth="1500" d:DesignHeight="800"
-             x:Class="FlightsBookingX.Views.Authorization.WelcomeView">
+             x:Class="FlightsBookingX.Views.Authorization.WelcomeView"
+             NavigationPage.HasNavigationBar="False"
+             NavigationPage.HasBackButton="False">
     <Grid ColumnDefinitions="5*, 4*">
         <Border Grid.Column="0">
             <Border.Background>
@@ -39,4 +41,4 @@
 
         <ContentPresenter Grid.Column="1" Name="ContentPresenter" />
     </Grid>
-</UserControl>
+</ContentPage>

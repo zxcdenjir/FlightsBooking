@@ -105,7 +105,7 @@ public partial class SeatSelectionViewModel : ObservableObject
         return seatsCount switch
         {
             <= 120 => (6, [2], false),
-            <= 220 => (7, [ 3 ], false),
+            <= 220 => (7, [3], false),
             _ => (11, [3, 7], true)
         };
     }
