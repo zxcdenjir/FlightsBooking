@@ -1,4 +1,5 @@
 using System;
+using System.Net;
 using System.Net.Http.Headers;
 using System.Net.Http.Json;
 using System.Threading.Tasks;
@@ -25,7 +26,7 @@ public static class AuthService
 
     public static string? Token { get; private set; }
 
-    public static async Task<(bool Success, string? Error)> LoginAsync(
+    public static async Task<bool> LoginAsync(
         string email,
         string password,
         bool rememberMe)
@@ -43,18 +44,27 @@ public static class AuthService
 
             if (!response.IsSuccessStatusCode)
             {
-                var error = await response.Content.ReadAsStringAsync();
+                if (response.StatusCode == HttpStatusCode.Unauthorized)
+                {
+                    AppState.MainView?.ShowToast("Неверный логин или пароль", NotificationType.Error);
+                }
+                else
+                {
+                    var error = $"{response.StatusCode}: {response.ReasonPhrase}";
+                    AppState.MainView?.ShowToast(error, NotificationType.Error);
+                }
+                
 
-                return (false,
-                    string.IsNullOrWhiteSpace(error)
-                        ? $"Ошибка входа ({response.StatusCode})"
-                        : error);
+                return false;
             }
 
             var tokenDto = await response.Content.ReadFromJsonAsync(ApiJsonContext.Default.TokenDto);
 
             if (tokenDto == null || string.IsNullOrWhiteSpace(tokenDto.Token))
-                return (false, "Сервер не вернул токен");
+            {
+                AppState.MainView?.ShowToast($"Сервер не вернул токен", NotificationType.Error);
+                return false;
+            }
 
             Token = tokenDto.Token;
             SetAuthHeader(Token);
@@ -62,11 +72,12 @@ public static class AuthService
             if (rememberMe && SessionStorage != null)
                 await SessionStorage.SaveTokenAsync(Token);
 
-            return (true, null);
+            return true;
         }
         catch (Exception ex)
         {
-            return (false, $"Ошибка соединения: {ex.Message}");
+            AppState.MainView?.ShowToast(ex.Message, NotificationType.Success);
+            return false;
         }
     }
 

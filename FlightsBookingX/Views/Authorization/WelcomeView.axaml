@@ -21,7 +21,8 @@
                 <Image Source="avares://FlightsBookingX/Assets/Logo.png" 
                        HorizontalAlignment="Center"
                        Stretch="Uniform"
-                       Width="300"/>
+                       Width="300"
+                       RenderOptions.BitmapInterpolationMode="HighQuality"/>
                 <TextBlock Text="FlightsBooking" 
                            FontSize="54" 
                            HorizontalAlignment="Center" 
@@ -39,6 +40,11 @@
             </StackPanel>
         </Border>
 
-        <ContentPresenter Grid.Column="1" Name="ContentPresenter" />
+        <CarouselPage Name="CarouselPage" SelectedIndex="0" Grid.Column="1" >
+            <CarouselPage.PageTransition>
+                <PageSlide Orientation="Horizontal" Duration="0.15"/>
+            </CarouselPage.PageTransition>
+            
+        </CarouselPage>
     </Grid>
 </ContentPage>

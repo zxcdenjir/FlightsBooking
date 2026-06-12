@@ -1,0 +1,227 @@
+<ContentPage xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:avalonia="clr-namespace:Material.Icons.Avalonia;assembly=Material.Icons.Avalonia"
+             xmlns:u="https://irihi.tech/ursa"
+             xmlns:viewModels="clr-namespace:FlightsBookingX.ViewModels"
+             xmlns:converters="clr-namespace:FlightsBookingX.Converters"
+             mc:Ignorable="d" d:DesignWidth="1600" d:DesignHeight="900"
+             x:Class="FlightsBookingX.Views.Menu.EditProfileView"
+             Header="Редактирование профиля"
+             x:DataType="viewModels:EditProfileViewModel"
+             x:CompileBindings="True">
+    <ContentPage.Resources>
+        <converters:StringToClassConverter x:Key="StringToClassConverter" />
+    </ContentPage.Resources>
+    <ScrollViewer>
+        <StackPanel MaxWidth="660"
+                    MinWidth="750"
+                    HorizontalAlignment="Center"
+                    Margin="32,28,32,32"
+                    Spacing="12">
+            <GroupBox>
+                <Grid ColumnDefinitions="Auto, *" RowDefinitions="Auto, Auto" ColumnSpacing="10" RowSpacing="5">
+                    <u:Avatar Grid.Row="0" Grid.RowSpan="2" Grid.Column="0" VerticalAlignment="Center"
+                              Cursor="Arrow" Content="{Binding AvatarContent}"
+                              Height="50"
+                              Width="{Binding $self.Bounds.Height}"
+                              Classes.Red="{Binding AvatarClasses, Converter={StaticResource StringToClassConverter}, ConverterParameter=Red}"
+                              Classes.Pink="{Binding AvatarClasses, Converter={StaticResource StringToClassConverter}, ConverterParameter=Pink}"
+                              Classes.Violet="{Binding AvatarClasses, Converter={StaticResource StringToClassConverter}, ConverterParameter=Violet}"
+                              Classes.Indigo="{Binding AvatarClasses, Converter={StaticResource StringToClassConverter}, ConverterParameter=Indigo}"
+                              Classes.Blue="{Binding AvatarClasses, Converter={StaticResource StringToClassConverter}, ConverterParameter=Blue}"
+                              Classes.LightBlue="{Binding AvatarClasses, Converter={StaticResource StringToClassConverter}, ConverterParameter=LightBlue}"
+                              Classes.Cyan="{Binding AvatarClasses, Converter={StaticResource StringToClassConverter}, ConverterParameter=Cyan}"
+                              Classes.Teal="{Binding AvatarClasses, Converter={StaticResource StringToClassConverter}, ConverterParameter=Teal}"
+                              Classes.Green="{Binding AvatarClasses, Converter={StaticResource StringToClassConverter}, ConverterParameter=Green}"
+                              Classes.LightGreen="{Binding AvatarClasses, Converter={StaticResource StringToClassConverter}, ConverterParameter=LightGreen}"
+                              Classes.Lime="{Binding AvatarClasses, Converter={StaticResource StringToClassConverter}, ConverterParameter=Lime}"
+                              Classes.Yellow="{Binding AvatarClasses, Converter={StaticResource StringToClassConverter}, ConverterParameter=Yellow}"
+                              Classes.Amber="{Binding AvatarClasses, Converter={StaticResource StringToClassConverter}, ConverterParameter=Amber}"
+                              Classes.Orange="{Binding AvatarClasses, Converter={StaticResource StringToClassConverter}, ConverterParameter=Orange}" />
+                    <TextBlock Grid.Row="0" Grid.Column="1"
+                               FontSize="18"
+                               FontWeight="SemiBold"
+                               Foreground="{DynamicResource TextPrimary}">
+                        <TextBlock.Text>
+                            <MultiBinding StringFormat="{}{0} {1} {2}">
+                                <Binding Path="SecondName" />
+                                <Binding Path="FirstName" />
+                                <Binding Path="MiddleName" />
+                            </MultiBinding>
+                        </TextBlock.Text>
+                    </TextBlock>
+                    <Border Grid.Row="1" Grid.Column="1" CornerRadius="20"
+                            Padding="10,4"
+                            Background="{DynamicResource SemiColorInformationLight}"
+                            BorderThickness="0"
+                            HorizontalAlignment="Left" VerticalAlignment="Center">
+                        <TextBlock Text="{Binding Email}"
+                                   FontSize="12"
+                                   FontWeight="SemiBold"
+                                   Foreground="{DynamicResource SemiColorInformation}" />
+                    </Border>
+                </Grid>
+            </GroupBox>
+
+            <GroupBox>
+                <GroupBox.Header>
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <avalonia:MaterialIcon Kind="AccountOutline"
+                                               Width="16" Height="16"
+                                               Foreground="{DynamicResource PrimaryColor}"
+                                               VerticalAlignment="Center" />
+                        <TextBlock Text="ЛИЧНЫЕ ДАННЫЕ"
+                                   FontSize="11"
+                                   FontWeight="SemiBold"
+                                   LetterSpacing="1.5"
+                                   Foreground="{DynamicResource PrimaryColor}"
+                                   VerticalAlignment="Center" />
+                    </StackPanel>
+                </GroupBox.Header>
+                <StackPanel HorizontalAlignment="Stretch">
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="16">
+                        <u:FormGroup Grid.Column="0" Margin="0">
+                            <TextBox Classes="ForValidation" u:FormItem.Label="Имя"
+                                     Text="{Binding FirstName}"
+                                     PlaceholderText="Введите имя" />
+                        </u:FormGroup>
+                        <u:FormGroup Grid.Column="1" Margin="0">
+                            <TextBox Classes="ForValidation" u:FormItem.Label="Фамилия"
+                                     Text="{Binding SecondName}"
+                                     PlaceholderText="Введите фамилию" />
+                        </u:FormGroup>
+                    </Grid>
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="16">
+                        <u:FormGroup Grid.Column="0" Margin="0">
+                            <TextBox Classes="ForValidation" u:FormItem.Label="Отчество"
+                                     Text="{Binding MiddleName}"
+                                     PlaceholderText="Введите отчество" />
+                        </u:FormGroup>
+                        <u:FormGroup Grid.Column="1" Margin="0">
+                            <u:DateOnlyPicker Classes="ForValidation" u:FormItem.Label="Дата рождения"
+                                              SelectedDate="{Binding DateOfBirth}"
+                                              PlaceholderText="Выберите дату" HorizontalAlignment="Stretch"
+                                              DisplayFormat="dd.MM.yyyy" />
+                        </u:FormGroup>
+                    </Grid>
+                </StackPanel>
+            </GroupBox>
+
+            <GroupBox>
+                <GroupBox.Header>
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <avalonia:MaterialIcon Kind="PhoneOutline"
+                                               Width="16" Height="16"
+                                               Foreground="{DynamicResource PrimaryColor}"
+                                               VerticalAlignment="Center" />
+                        <TextBlock Text="КОНТАКТНЫЕ ДАННЫЕ"
+                                   FontSize="11"
+                                   FontWeight="SemiBold"
+                                   LetterSpacing="1.5"
+                                   Foreground="{DynamicResource PrimaryColor}"
+                                   VerticalAlignment="Center" />
+                    </StackPanel>
+                </GroupBox.Header>
+                <StackPanel>
+                    <u:FormGroup Margin="0">
+                        <TextBox Classes="ForValidation" u:FormItem.Label="Номер телефона"
+                                 Text="{Binding PhoneNumber}"
+                                 PlaceholderText="+7 (999) 000-00-00" />
+                    </u:FormGroup>
+
+                    <u:FormGroup Margin="0">
+                        <TextBox Classes="ForValidation" u:FormItem.Label="Электронная почта"
+                                 Text="{Binding Email}"
+
+                                 PlaceholderText="example@mail.com" />
+                    </u:FormGroup>
+
+                    <Separator Margin="0 0 0 15" />
+
+                    <u:IconButton
+                        HorizontalContentAlignment="Center"
+                        MinWidth="160"
+                        Content="Изменить пароль"
+                        Command="{Binding ResetPasswordCommand}"
+                        HorizontalAlignment="Stretch">
+                        <u:IconButton.Icon>
+                            <avalonia:MaterialIcon Kind="PasswordReset"
+                                                   Width="16" Height="16"
+                                                   VerticalAlignment="Center" />
+                        </u:IconButton.Icon>
+                    </u:IconButton>
+                </StackPanel>
+            </GroupBox>
+
+            <GroupBox>
+                <GroupBox.Header>
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <avalonia:MaterialIcon Kind="CardAccountDetailsOutline"
+                                               Width="16" Height="16"
+                                               Foreground="{DynamicResource PrimaryColor}"
+                                               VerticalAlignment="Center" />
+                        <TextBlock Text="ПАСПОРТНЫЕ ДАННЫЕ"
+                                   FontSize="11"
+                                   FontWeight="SemiBold"
+                                   LetterSpacing="1.5"
+                                   Foreground="{DynamicResource PrimaryColor}"
+                                   VerticalAlignment="Center" />
+                    </StackPanel>
+                </GroupBox.Header>
+                <StackPanel Spacing="16">
+                    <StackPanel Spacing="6">
+                        <TextBlock Classes="label" Text="Серия и номер паспорта" />
+                        <TextBox Text="{Binding PassportData}"
+                                 IsReadOnly="True"
+                                 Opacity="0.6" />
+                    </StackPanel>
+
+                    <u:Banner Type="Information"
+                              CornerRadius="10"
+                              Padding="10"
+                              FontSize="12"
+                              HorizontalContentAlignment="Left"
+                              VerticalContentAlignment="Center"
+                              Content="Для изменения паспортных данных обратитесь к администратору."
+                              Foreground="{DynamicResource TextSecondary}" />
+                </StackPanel>
+            </GroupBox>
+
+            <Grid ColumnDefinitions="*,12,*">
+                <u:IconButton Grid.Column="0"
+                              Classes="Danger"
+                              HorizontalContentAlignment="Center"
+                              MinWidth="160"
+                              Content="Отмена"
+                              Command="{Binding CancelCommand}"
+                              HorizontalAlignment="Stretch"
+                              Theme="{StaticResource SolidIconButton}">
+                    <u:IconButton.Icon>
+                        <avalonia:MaterialIcon Kind="Cancel"
+                                               Width="16" Height="16"
+                                               VerticalAlignment="Center" />
+                    </u:IconButton.Icon>
+                </u:IconButton>
+
+                <u:IconButton Grid.Column="2"
+                              Classes="Success"
+                              HorizontalContentAlignment="Center"
+                              MinWidth="160"
+                              Content="Сохранить изменения"
+                              HorizontalAlignment="Stretch"
+                              Command="{Binding SaveCommand}"
+                              Theme="{StaticResource SolidIconButton}">
+                    <u:IconButton.Icon>
+                        <avalonia:MaterialIcon Kind="ContentSaveOutline"
+                                               Width="16" Height="16"
+                                               VerticalAlignment="Center" />
+                    </u:IconButton.Icon>
+                </u:IconButton>
+
+            </Grid>
+
+        </StackPanel>
+    </ScrollViewer>
+</ContentPage>

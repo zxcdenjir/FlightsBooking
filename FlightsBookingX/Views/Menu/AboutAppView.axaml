@@ -1,0 +1,316 @@
+<ContentPage xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:avalonia="clr-namespace:Material.Icons.Avalonia;assembly=Material.Icons.Avalonia"
+             mc:Ignorable="d" d:DesignWidth="1600" d:DesignHeight="900"
+             x:Class="FlightsBookingX.Views.Menu.AboutAppView"
+             Header="О приложении">
+    <ContentPage.Styles>
+        <Style Selector="Border.Badge">
+            <Setter Property="CornerRadius" Value="20" />
+            <Setter Property="Padding" Value="10,4" />
+            <Setter Property="Background" Value="{DynamicResource BgCardSecondary}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource BorderColor}" />
+            <Setter Property="BorderThickness" Value="1" />
+        </Style>
+
+        <Style Selector="TextBlock.BodyText">
+            <Setter Property="FontSize" Value="13" />
+            <Setter Property="Foreground" Value="{DynamicResource TextSecondary}" />
+            <Setter Property="TextWrapping" Value="Wrap" />
+            <Setter Property="LineHeight" Value="22" />
+        </Style>
+
+        <Style Selector="Border.FeatureItem">
+            <Setter Property="Background" Value="{DynamicResource BgCardSecondary}" />
+            <Setter Property="CornerRadius" Value="8" />
+            <Setter Property="Padding" Value="14,12" />
+            <Setter Property="Margin" Value="0,4,0,4" />
+            <Setter Property="BorderBrush" Value="{DynamicResource BorderColor}" />
+            <Setter Property="BorderThickness" Value="1" />
+        </Style>
+
+        <Style Selector="TextBlock.FeatureTitle">
+            <Setter Property="FontSize" Value="13" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Foreground" Value="{DynamicResource TextPrimary}" />
+        </Style>
+
+        <Style Selector="TextBlock.FeatureSubtitle">
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="Foreground" Value="{DynamicResource TextSecondary}" />
+            <Setter Property="Margin" Value="0,2,0,0" />
+        </Style>
+    </ContentPage.Styles>
+
+    <ScrollViewer>
+        <StackPanel MaxWidth="860"
+                    HorizontalAlignment="Center"
+                    Margin="32,28,32,32"
+                    Spacing="10">
+
+            <GroupBox Classes="Card">
+                <Grid ColumnDefinitions="Auto,*">
+                    <Border Grid.Column="0"
+                            Width="72" Height="72"
+                            CornerRadius="16"
+                            Margin="0,0,20,0"
+                            VerticalAlignment="Center"
+                            ClipToBounds="True">
+                        <Border.Background>
+                            <LinearGradientBrush StartPoint="0%,0%" EndPoint="100%,100%">
+                                <GradientStop Color="#1E3A8A" Offset="0" />
+                                <GradientStop Color="#3B82F6" Offset="1" />
+                            </LinearGradientBrush>
+                        </Border.Background>
+                        <Image Source="../../../Assets/Logo.png" Width="46" Height="46" VerticalAlignment="Center"
+                               HorizontalAlignment="Center" RenderOptions.BitmapInterpolationMode="HighQuality" />
+                    </Border>
+
+                    <StackPanel Grid.Column="1"
+                                VerticalAlignment="Center"
+                                Spacing="4">
+
+                        <TextBlock Text="FlightsBooking"
+                                   FontSize="24"
+                                   FontWeight="Bold"
+                                   Foreground="{DynamicResource TextPrimary}" />
+
+                        <TextBlock Text="Система бронирования авиабилетов"
+                                   FontSize="13"
+                                   Foreground="{DynamicResource TextSecondary}" />
+
+                        <StackPanel Orientation="Horizontal" Spacing="6" Margin="0,6,0,0">
+
+                            <Border CornerRadius="20"
+                                    Padding="10,4"
+                                    Background="{DynamicResource SemiColorInformationLight}"
+                                    BorderThickness="0">
+                                <TextBlock Text="v 1.0.0"
+                                           FontSize="12"
+                                           FontWeight="SemiBold"
+                                           Foreground="{DynamicResource SemiColorInformation}" />
+                            </Border>
+
+                            <Border CornerRadius="20"
+                                    Padding="10,4"
+                                    Background="{DynamicResource SemiColorSuccessLight}"
+                                    BorderThickness="0">
+                                <TextBlock Text="Release"
+                                           Classes="Success"
+                                           FontSize="12"
+                                           FontWeight="SemiBold" />
+                            </Border>
+
+                        </StackPanel>
+                    </StackPanel>
+                </Grid>
+            </GroupBox>
+
+            <GroupBox Margin="0 0 0 10" Header="О ПРИЛОЖЕНИИ">
+                <StackPanel Spacing="10">
+                    <TextBlock Classes="BodyText"
+                               Text="FlightsBooking — информационная система для поиска, бронирования и управления авиаперелётами. Приложение позволяет быстро находить подходящие рейсы, выбирать места в салоне самолёта и хранить информацию о приобретённых билетах в едином удобном интерфейсе." />
+                    <TextBlock Classes="BodyText"
+                               Text="Система обеспечивает полный цикл взаимодействия с авиабилетами — от регистрации нового пользователя до оформления бронирования и просмотра истории покупок." />
+                </StackPanel>
+            </GroupBox>
+            <GroupBox Header="ВОЗМОЖНОСТИ">
+                <StackPanel>
+                    <Border Classes="FeatureItem">
+                        <StackPanel Orientation="Horizontal" Spacing="14">
+                            <Border Width="36" Height="36"
+                                    CornerRadius="8"
+                                    Background="{DynamicResource BrandLight}"
+                                    VerticalAlignment="Center">
+                                <avalonia:MaterialIcon Kind="LockOutline"
+                                                       Width="18" Height="18"
+                                                       Foreground="{DynamicResource BrandDark}"
+                                                       HorizontalAlignment="Center"
+                                                       VerticalAlignment="Center" />
+                            </Border>
+                            <StackPanel VerticalAlignment="Center">
+                                <TextBlock Classes="FeatureTitle" Text="Авторизация и регистрация" />
+                                <TextBlock Classes="FeatureSubtitle" Text="Подтверждение e-mail, восстановление пароля" />
+                            </StackPanel>
+                        </StackPanel>
+                    </Border>
+
+                    <Border Classes="FeatureItem">
+                        <StackPanel Orientation="Horizontal" Spacing="14">
+                            <Border Width="36" Height="36"
+                                    CornerRadius="8"
+                                    Background="{DynamicResource BrandLight}"
+                                    VerticalAlignment="Center">
+                                <avalonia:MaterialIcon Kind="Magnify"
+                                                       Width="18" Height="18"
+                                                       Foreground="{DynamicResource BrandDark}"
+                                                       HorizontalAlignment="Center"
+                                                       VerticalAlignment="Center" />
+                            </Border>
+                            <StackPanel VerticalAlignment="Center">
+                                <TextBlock Classes="FeatureTitle" Text="Поиск и фильтрация рейсов" />
+                                <TextBlock Classes="FeatureSubtitle"
+                                           Text="Сортировка по цене, времени вылета и маршруту" />
+                            </StackPanel>
+                        </StackPanel>
+                    </Border>
+
+                    <Border Classes="FeatureItem">
+                        <StackPanel Orientation="Horizontal" Spacing="14">
+                            <Border Width="36" Height="36"
+                                    CornerRadius="8"
+                                    Background="{DynamicResource BrandLight}"
+                                    VerticalAlignment="Center">
+                                <avalonia:MaterialIcon Kind="SeatPassenger"
+                                                       Width="18" Height="18"
+                                                       Foreground="{DynamicResource BrandDark}"
+                                                       HorizontalAlignment="Center"
+                                                       VerticalAlignment="Center" />
+                            </Border>
+                            <StackPanel VerticalAlignment="Center">
+                                <TextBlock Classes="FeatureTitle" Text="Выбор мест в салоне" />
+                                <TextBlock Classes="FeatureSubtitle"
+                                           Text="Интерактивная схема самолёта, мультивыбор мест" />
+                            </StackPanel>
+                        </StackPanel>
+                    </Border>
+
+                    <Border Classes="FeatureItem">
+                        <StackPanel Orientation="Horizontal" Spacing="14">
+                            <Border Width="36" Height="36"
+                                    CornerRadius="8"
+                                    Background="{DynamicResource BrandLight}"
+                                    VerticalAlignment="Center">
+                                <avalonia:MaterialIcon Kind="TicketOutline"
+                                                       Width="18" Height="18"
+                                                       Foreground="{DynamicResource BrandDark}"
+                                                       HorizontalAlignment="Center"
+                                                       VerticalAlignment="Center" />
+                            </Border>
+                            <StackPanel VerticalAlignment="Center">
+                                <TextBlock Classes="FeatureTitle" Text="Личный кабинет" />
+                                <TextBlock Classes="FeatureSubtitle" Text="История бронирований и управление билетами" />
+                            </StackPanel>
+                        </StackPanel>
+                    </Border>
+
+                    <Border Classes="FeatureItem">
+                        <StackPanel Orientation="Horizontal" Spacing="14">
+                            <Border Width="36" Height="36"
+                                    CornerRadius="8"
+                                    Background="{DynamicResource BrandLight}"
+                                    VerticalAlignment="Center">
+                                <avalonia:MaterialIcon Kind="AccountEditOutline"
+                                                       Width="18" Height="18"
+                                                       Foreground="{DynamicResource BrandDark}"
+                                                       HorizontalAlignment="Center"
+                                                       VerticalAlignment="Center" />
+                            </Border>
+                            <StackPanel VerticalAlignment="Center">
+                                <TextBlock Classes="FeatureTitle" Text="Редактирование профиля" />
+                                <TextBlock Classes="FeatureSubtitle" Text="Изменение личных данных пользователя" />
+                            </StackPanel>
+                        </StackPanel>
+                    </Border>
+
+                </StackPanel>
+            </GroupBox>
+
+            <GroupBox Header="ТЕХНОЛОГИИ">
+                <StackPanel>
+                    <WrapPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                        <Border Classes="Badge" Margin="0,4,8,4">
+                            <TextBlock Text=".NET 10"
+                                       FontSize="12"
+                                       FontWeight="SemiBold"
+                                       Foreground="{DynamicResource PrimaryColor}" />
+                        </Border>
+
+                        <Border Classes="Badge" Margin="0,4,8,4">
+                            <TextBlock Text="C#"
+                                       FontSize="12"
+                                       FontWeight="SemiBold"
+                                       Foreground="{DynamicResource PrimaryColor}" />
+                        </Border>
+
+                        <Border Classes="Badge" Margin="0,4,8,4">
+                            <TextBlock Text="Avalonia UI"
+                                       FontSize="12"
+                                       FontWeight="SemiBold"
+                                       Foreground="{DynamicResource PrimaryColor}" />
+                        </Border>
+
+                        <Border Classes="Badge" Margin="0,4,8,4">
+                            <TextBlock Text="Semi Design"
+                                       FontSize="12"
+                                       FontWeight="SemiBold"
+                                       Foreground="{DynamicResource PrimaryColor}" />
+                        </Border>
+
+                        <Border Classes="Badge" Margin="0,4,8,4">
+                            <TextBlock Text="PostgreSQL"
+                                       FontSize="12"
+                                       FontWeight="SemiBold"
+                                       Foreground="{DynamicResource PrimaryColor}" />
+                        </Border>
+
+                        <Border Classes="Badge" Margin="0,4,8,4">
+                            <TextBlock Text="Entity Framework Core"
+                                       FontSize="12"
+                                       FontWeight="SemiBold"
+                                       Foreground="{DynamicResource PrimaryColor}" />
+                        </Border>
+                        <Border Classes="Badge" Margin="0,4,8,4">
+                            <TextBlock Text="ASP.NET Core Web API"
+                                       FontSize="12"
+                                       FontWeight="SemiBold"
+                                       Foreground="{DynamicResource PrimaryColor}" />
+                        </Border>
+                    </WrapPanel>
+                </StackPanel>
+            </GroupBox>
+
+            <GroupBox Header="РАЗРАБОТЧИК">
+                <StackPanel>
+                    <Border Classes="FeatureItem">
+                        <Grid ColumnDefinitions="Auto,*">
+                            <Border Grid.Column="0"
+                                    Width="44" Height="44"
+                                    CornerRadius="22"
+                                    Margin="0,0,14,0"
+                                    VerticalAlignment="Center"
+                                    ClipToBounds="True">
+                                <Border.Background>
+                                    <LinearGradientBrush StartPoint="0%,0%" EndPoint="100%,100%">
+                                        <GradientStop Color="#1E3A8A" Offset="0" />
+                                        <GradientStop Color="#3B82F6" Offset="1" />
+                                    </LinearGradientBrush>
+                                </Border.Background>
+                                <avalonia:MaterialIcon
+                                    Kind="AccountOutline"
+                                    Width="22" Height="22"
+                                    Foreground="White"
+                                    HorizontalAlignment="Center"
+                                    VerticalAlignment="Center" />
+                            </Border>
+
+                            <StackPanel Grid.Column="1"
+                                        VerticalAlignment="Center"
+                                        Spacing="2">
+                                <TextBlock Classes="FeatureTitle" Text="Данила Киселёв" />
+                                <TextBlock Classes="FeatureSubtitle" Text="Студент" />
+                            </StackPanel>
+                        </Grid>
+                    </Border>
+                </StackPanel>
+            </GroupBox>
+            <TextBlock Text="© 2026 FlightsBooking"
+                       FontSize="12"
+                       Margin="0,8,0,0"
+                       Foreground="{DynamicResource TextMuted}"
+                       HorizontalAlignment="Center" />
+        </StackPanel>
+    </ScrollViewer>
+</ContentPage>

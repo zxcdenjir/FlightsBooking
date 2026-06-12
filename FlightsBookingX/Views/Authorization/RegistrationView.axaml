@@ -1,104 +1,112 @@
-<UserControl xmlns="https://github.com/avaloniaui"
-			 xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-			 xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-			 xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-			 xmlns:dtos="clr-namespace:Shared.Dtos;assembly=Shared"
-			 xmlns:u="https://irihi.tech/ursa"
-			 xmlns:viewModels="clr-namespace:FlightsBookingX.ViewModels"
-			 mc:Ignorable="d" d:DesignWidth="570" d:DesignHeight="720"
-			 x:Class="FlightsBookingX.Views.Authorization.RegistrationView"
-			 x:DataType="viewModels:RegistrationViewModel">
-	<UserControl.Styles>
-		<Style Selector="u|FormItem">
-			<Setter Property="Margin" Value="0 0 0 6"/>
-		</Style>
-	</UserControl.Styles>
+<ContentPage xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:dtos="clr-namespace:Shared.Dtos;assembly=Shared"
+             xmlns:u="https://irihi.tech/ursa"
+             xmlns:viewModels="clr-namespace:FlightsBookingX.ViewModels"
+             mc:Ignorable="d" d:DesignWidth="570" d:DesignHeight="720"
+             x:Class="FlightsBookingX.Views.Authorization.RegistrationView"
+             x:DataType="viewModels:RegistrationViewModel">
 
-	<Design.DataContext>
-		<viewModels:RegistrationViewModel/>
-	</Design.DataContext>
+    <Design.DataContext>
+        <viewModels:RegistrationViewModel />
+    </Design.DataContext>
+    <Grid>
+        <NavigationPage Name="NavigationPage">
+            <NavigationPage.PageTransition>
+                <CrossFade Duration="00:00:00.150" />
+            </NavigationPage.PageTransition>
+            <ContentPage NavigationPage.HasNavigationBar="False">
+                <Border Padding="60,20">
+                    <ScrollViewer VerticalScrollBarVisibility="Auto">
+                        <Grid RowDefinitions="Auto,Auto,*" MaxWidth="500" VerticalAlignment="Center">
+                            <TextBlock Text="Регистрация" Classes="h1" />
+                            <TextBlock Grid.Row="1" Text="Создайте аккаунт, чтобы бронировать билеты"
+                                       Classes="subtitle"
+                                       Margin="0,0,0,20" />
 
-	<Border Padding="60,20">
-		<ScrollViewer VerticalScrollBarVisibility="Auto">
-			<Grid RowDefinitions="Auto,Auto,*" MaxWidth="500" VerticalAlignment="Center">
-				<TextBlock Text="Регистрация" Classes="h1" />
-				<TextBlock Grid.Row="1" Text="Создайте аккаунт, чтобы бронировать билеты" Classes="subtitle"
-						   Margin="0,0,0,20" />
+                            <u:Form Grid.Row="2" HorizontalAlignment="Stretch">
+                                <Grid ColumnDefinitions="*,*" ColumnSpacing="20">
+                                    <u:FormGroup Grid.Column="0">
+                                        <TextBox
+                                            PlaceholderText="Иван" Name="FirstNameBox" Classes="ForValidation"
+                                            u:FormItem.IsRequired="True" u:FormItem.Label="Имя"
+                                            Text="{Binding FirstName, UpdateSourceTrigger=PropertyChanged}" />
 
-				<u:Form Grid.Row="2" HorizontalAlignment="Stretch">
-					<Grid ColumnDefinitions="*,*" ColumnSpacing="20">
-						<u:FormGroup Grid.Column="0">
-							<TextBox
-							PlaceholderText="Иван" Name="FirstNameBox" Classes="ForValidation"
-							u:FormItem.IsRequired="True" u:FormItem.Label="Имя"
-							Text="{Binding FirstName, UpdateSourceTrigger=PropertyChanged}" />
+                                        <TextBox
+                                            PlaceholderText="Иванович" Name="MiddleNameBox" Text="{Binding MiddleName}"
+                                            u:FormItem.IsRequired="False" u:FormItem.Label="Отчество"
+                                            Classes="ForValidation" />
 
-							<TextBox
-							PlaceholderText="Иванович" Name="MiddleNameBox" Text="{Binding MiddleName}"
-							u:FormItem.IsRequired="False" u:FormItem.Label="Отчество" Classes="ForValidation" />
+                                        <TextBox
+                                            PlaceholderText="+_ (___) ___-__-__" Name="PhoneNumberBox"
+                                            Classes="ForValidation"
+                                            Text="{Binding PhoneNumber}"
+                                            u:FormItem.IsRequired="True" u:FormItem.Label="Номер телефона" />
+                                    </u:FormGroup>
 
-							<TextBox
-							PlaceholderText="+_ (___) ___-__-__" Name="PhoneNumberBox" Classes="ForValidation"
-							Text="{Binding PhoneNumber}"
-							u:FormItem.IsRequired="True" u:FormItem.Label="Номер телефона" />
-						</u:FormGroup>
+                                    <u:FormGroup Grid.Column="1">
+                                        <TextBox
+                                            PlaceholderText="Иванов" Name="SecondNameBox" Text="{Binding SecondName}"
+                                            u:FormItem.Label="Фамилия" u:FormItem.IsRequired="True"
+                                            Classes="ForValidation" />
 
-						<u:FormGroup Grid.Column="1">
-							<TextBox
-							PlaceholderText="Иванов" Name="SecondNameBox" Text="{Binding SecondName}"
-							u:FormItem.Label="Фамилия" u:FormItem.IsRequired="True" Classes="ForValidation" />
+                                        <TextBox
+                                            PlaceholderText="1234 123456" Name="PassportBox" Classes="ForValidation"
+                                            Text="{Binding PassportData}"
+                                            u:FormItem.IsRequired="True" u:FormItem.Label="Серия и номер паспорта" />
 
-							<TextBox
-							PlaceholderText="1234 123456" Name="PassportBox" Classes="ForValidation"
-							Text="{Binding PassportData}"
-							u:FormItem.IsRequired="True" u:FormItem.Label="Серия и номер паспорта" />
+                                        <u:DateOnlyPicker
+                                            HorizontalAlignment="Stretch"
+                                            PlaceholderText="Выберите дату"
+                                            Name="DateOfBirthPicker"
+                                            u:FormItem.IsRequired="True" u:FormItem.Label="Дата рождения"
+                                            DisplayFormat="dd.MM.yyyy"
+                                            SelectedDate="{Binding DateOfBirth}" />
+                                    </u:FormGroup>
+                                </Grid>
 
-							<u:DateOnlyPicker
-							HorizontalAlignment="Stretch"
-							PlaceholderText="Выберите дату"
-							Name="DateOfBirthPicker"
-							u:FormItem.IsRequired="True" u:FormItem.Label="Дата рождения"
-							DisplayFormat="dd.MM.yyyy"
-							SelectedDate="{Binding DateOfBirth}"/>
-						</u:FormGroup>
-					</Grid>
+                                <u:FormGroup Margin="0,-5,0,0">
+                                    <TextBox
+                                        PlaceholderText="example@mail.com" Name="EmailBox" Text="{Binding Email}"
+                                        Classes="ClearButton ForValidation" u:FormItem.IsRequired="True"
+                                        u:FormItem.Label="Электронная почта" />
 
-					<u:FormGroup Margin="0,-5,0,0">
-						<TextBox
-						PlaceholderText="example@mail.com" Name="EmailBox" Text="{Binding Email}"
-						Classes="ClearButton ForValidation" u:FormItem.IsRequired="True" u:FormItem.Label="Электронная почта" />
+                                    <TextBox
+                                        PlaceholderText="Придумайте сложный пароль" Name="PasswordBox" PasswordChar="•"
+                                        Text="{Binding Password}" Classes="RevealPasswordButton ForValidation"
+                                        u:FormItem.IsRequired="True" u:FormItem.Label="Пароль" />
 
-						<TextBox
-						PlaceholderText="Придумайте сложный пароль" Name="PasswordBox" PasswordChar="•"
-						Text="{Binding Password}" Classes="RevealPassword ForValidation"
-						u:FormItem.IsRequired="True" u:FormItem.Label="Пароль" />
+                                    <Button
+                                        Classes="Primary"
+                                        Theme="{StaticResource SolidButton}"
+                                        Content="Создать аккаунт"
+                                        HorizontalAlignment="Stretch"
+                                        Margin="0,0,0,10"
+                                        Name="RegisterButton"
+                                        Click="RegisterButton_OnClick" />
 
-						<Button
-						Classes="Primary"
-						Theme="{StaticResource SolidButton}"
-						Content="Создать аккаунт"
-						HorizontalAlignment="Stretch"
-						Margin="0,0,0,10"
-						Name="RegisterButton"
-						Click="RegisterButton_OnClick" />
-
-						<StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Spacing="10">
-							<TextBlock
-							Text="Уже есть аккаунт?"
-							Foreground="{StaticResource TextSecondary}"
-							FontSize="15"
-							VerticalAlignment="Center" />
-							<HyperlinkButton
-							Classes="Link"
-							Content="Войти"
-							FontSize="15"
-							FontWeight="SemiBold"
-							Name="BackButton"
-							Click="BackButton_OnClick" />
-						</StackPanel>
-					</u:FormGroup>
-				</u:Form>
-			</Grid>
-		</ScrollViewer>
-	</Border>
-</UserControl>
+                                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Spacing="10">
+                                        <TextBlock
+                                            Text="Уже есть аккаунт?"
+                                            Foreground="{StaticResource TextSecondary}"
+                                            FontSize="15"
+                                            VerticalAlignment="Center" />
+                                        <HyperlinkButton
+                                            Classes="Link"
+                                            Content="Войти"
+                                            FontSize="15"
+                                            FontWeight="SemiBold"
+                                            Name="BackButton"
+                                            Click="BackButton_OnClick" />
+                                    </StackPanel>
+                                </u:FormGroup>
+                            </u:Form>
+                        </Grid>
+                    </ScrollViewer>
+                </Border>
+            </ContentPage>
+        </NavigationPage>
+    </Grid>
+</ContentPage>

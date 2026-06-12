@@ -1,11 +1,9 @@
-using Avalonia;
-using Avalonia.Controls;
-using Avalonia.Markup.Xaml;
-using FlightsBookingX.Core;
-using FlightsBookingX.Services;
+using System.Collections.Generic;
 using System.Threading.Tasks;
+using Avalonia.Controls;
+using FlightsBookingX.Services;
 
-namespace FlightsBookingX;
+namespace FlightsBookingX.Views.Menu;
 
 public partial class UserTicketsView : ContentPage
 {
@@ -18,7 +16,18 @@ public partial class UserTicketsView : ContentPage
     private async Task LoadAsync()
     {
         var tickets = await UserService.GetMyTickets();
-        TicketsControl.ItemsSource = tickets;
+        //TicketsControl.ItemsSource = tickets;
+        
+        if (tickets == null ) return;
+
+        List<TicketView> ticketViews = [];
+        
+        foreach (var ticket in tickets)
+        {
+            ticketViews.Add(new TicketView(ticket));
+        }
+        
+        Carousel.ItemsSource = ticketViews;
     }
 
     private void DeleteTicketButton_OnClick(object? sender, Avalonia.Interactivity.RoutedEventArgs e)

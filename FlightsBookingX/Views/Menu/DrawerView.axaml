@@ -8,7 +8,7 @@
              xmlns:core="clr-namespace:FlightsBookingX.Core"
              xmlns:dtos="clr-namespace:Shared.Dtos;assembly=Shared"
              mc:Ignorable="d" Width="320" d:DesignHeight="900"
-             x:Class="FlightsBookingX.DrawerView">
+             x:Class="FlightsBookingX.Views.Menu.DrawerView">
     <UserControl.Styles>
         <Style Selector="Button.drawer-item">
             <Setter Property="Background" Value="Transparent" />
@@ -25,6 +25,7 @@
             <Setter Property="Opacity" Value="0.7" />
         </Style>
     </UserControl.Styles>
+    
     <UserControl.Resources>
         <converters:StringToClassConverter x:Key="StringToClassConverter" />
     </UserControl.Resources>
@@ -48,20 +49,6 @@
                       Classes.Yellow="{Binding AvatarClasses, Converter={StaticResource StringToClassConverter}, ConverterParameter=Yellow}"
                       Classes.Amber="{Binding AvatarClasses, Converter={StaticResource StringToClassConverter}, ConverterParameter=Amber}"
                       Classes.Orange="{Binding AvatarClasses, Converter={StaticResource StringToClassConverter}, ConverterParameter=Orange}">
-
-                <!--<u:Avatar.HoverMask>
-					<Border Opacity="0.6">
-						<Panel>
-							<Border Background="#16161A"
-									Width="{Binding $parent[u:Avatar].Width}"
-									Height="{Binding $parent[u:Avatar].Height}"/>
-							<PathIcon Theme="{StaticResource InnerPathIcon}"
-									  Data="{StaticResource SemiIconCamera}"
-									  Width="{Binding $parent[u:Avatar].FontSize}"
-									  Height="{Binding $parent[u:Avatar].FontSize}"/>
-						</Panel>
-					</Border>
-				</u:Avatar.HoverMask>-->
             </u:Avatar>
 
             <SelectableTextBlock Name="FullNameBlock"

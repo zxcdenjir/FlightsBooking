@@ -1,0 +1,24 @@
+<ContentPage xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:viewModels="clr-namespace:FlightsBookingX.ViewModels"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="900"
+             x:Class="FlightsBookingX.Views.Authorization.EnterEmailView"
+             x:DataType="viewModels:EnterEmailViewModel"
+             NavigationPage.HasNavigationBar="False">
+    <Border Padding="60,40">
+        <StackPanel VerticalAlignment="Center" MaxWidth="500">
+            <TextBlock Text="Восстановление пароля" Classes="h1" />
+            <TextBlock
+                Text="Введите почту вашего аккаунта. Если такой аккаунт существует, то на почту будет отправлен код."
+                Classes="subtitle" TextWrapping="Wrap" />
+            <TextBox Text="{Binding Email}" Classes="ForValidation" Margin="0 0 0 20"
+                     PlaceholderText="example@mail.com"/>
+            <Button Theme="{StaticResource SolidButton}" Content="Продолжить" Click="ContinueButton_OnClick"
+                    HorizontalAlignment="Stretch"/>
+            <HyperlinkButton Content="Отмена" FontSize="15" FontWeight="SemiBold"
+                             Click="CancelButton_OnClick" HorizontalAlignment="Center" Margin="0 30 0 0"/>
+        </StackPanel>
+    </Border>
+</ContentPage>

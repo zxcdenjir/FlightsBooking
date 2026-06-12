@@ -47,10 +47,6 @@ public partial class MainView : UserControl
             {
                 if (!await UserService.IsApiAvailableAsync())
                 {
-                    if (Application.Current!.ApplicationLifetime is IClassicDesktopStyleApplicationLifetime app)
-                    {
-                        app.Shutdown();
-                    }
                     return;
                 }
 

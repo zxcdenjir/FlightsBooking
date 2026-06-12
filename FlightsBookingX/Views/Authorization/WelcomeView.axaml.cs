@@ -1,3 +1,4 @@
+using System.Collections.ObjectModel;
 using System.Net.Mime;
 using System.Threading.Tasks;
 using Avalonia;
@@ -11,9 +12,6 @@ namespace FlightsBookingX.Views.Authorization;
 
 public partial class WelcomeView : ContentPage
 {
-    private LoginView _loginView = null!;
-    private RegistrationView _registrationView = null!;
-
     public WelcomeView()
     {
         InitializeComponent();
@@ -24,23 +22,18 @@ public partial class WelcomeView : ContentPage
     {
         AppState.MainView?.StartLoading();
 
-        _loginView = new LoginView(this);
-        _registrationView = new RegistrationView(this);
-
-        ContentPresenter.Content = _loginView;
-
-        
+        CarouselPage.ItemsSource = new ObservableCollection<Page>([new LoginView(this), new RegistrationView(this)]);
 
         AppState.MainView?.StopLoading();
     }
 
-    public void SwitchToLoginView()
+    public async void SwitchToLoginView()
     {
-        ContentPresenter.Content = _loginView;
+        CarouselPage.SelectedIndex = 0;
     }
 
-    public void SwitchToRegistrationView()
+    public async void SwitchToRegistrationView()
     {
-        ContentPresenter.Content = _registrationView;
+        CarouselPage.SelectedIndex = 1;
     }
 }

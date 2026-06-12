@@ -1,0 +1,35 @@
+<ContentPage xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:u="https://irihi.tech/ursa"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="900"
+             x:Class="FlightsBookingX.Views.Authorization.SendCodeView"
+             NavigationPage.HasNavigationBar="False">
+    <Border Padding="60,20">
+        <ScrollViewer VerticalScrollBarVisibility="Auto">
+            <Grid RowDefinitions="Auto,Auto,*" MaxWidth="500" VerticalAlignment="Center">
+                <TextBlock Text="Код подтверждения" Classes="h1" />
+                <TextBlock Grid.Row="1"
+                           Name="DescriptionTextBlock"
+                           Text="На почту был отправлен код подтверждения. Проверьте папку спам, письмо могло попасть туда ошибочно."
+                           Classes="subtitle"
+                           Margin="0,0,0,20" TextWrapping="Wrap" />
+                <StackPanel Grid.Row="2" HorizontalAlignment="Center" Spacing="20">
+                    <u:PinCode Count="6" Margin="0 100" Mode="Digit" Complete="PinCode_OnComplete" Classes="Large"/>
+
+                    <StackPanel Width="250" Spacing="10">
+                        <Button Name="ResendCodeButton" Content="Отпрввить ещё раз" HorizontalAlignment="Stretch" IsEnabled="False"
+                                Click="ResendCodeButton_OnClick"/>
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Left">
+                            <TextBlock Text="Повторить попытку через: " Classes="Tertiary"/>
+                            <TextBlock Name="TimerTextBlock" Classes="Tertiary" />
+                        </StackPanel>
+                    </StackPanel>
+                    
+                    <HyperlinkButton Content="Отмена" HorizontalAlignment="Center" Click="CancelButton_OnClick"/>
+                </StackPanel>
+            </Grid>
+        </ScrollViewer>
+    </Border>
+</ContentPage>

@@ -7,12 +7,10 @@ namespace FlightsBookingX.ViewModels;
 
 public partial class RegistrationViewModel : ObservableValidator
 {
-    [NotifyDataErrorInfo]
     [ObservableProperty]
     [Required(ErrorMessage = "Заполните имя!")]
     private string _firstName = string.Empty;
 
-    [NotifyDataErrorInfo]
     [ObservableProperty]
     [Required(ErrorMessage = "Заполните фамилию!")]
     private string _secondName = string.Empty;
@@ -20,29 +18,24 @@ public partial class RegistrationViewModel : ObservableValidator
     [ObservableProperty]
     private string _middleName = string.Empty;
 
-    [NotifyDataErrorInfo]
     [ObservableProperty]
     [Required(ErrorMessage = "Заполните номер телефона!")]
     [Phone(ErrorMessage = "Неверный формат телефона!")]
     private string _phoneNumber = string.Empty;
 
-    [NotifyDataErrorInfo]
     [ObservableProperty]
     [Required(ErrorMessage = "Заполните паспортные данные!")]
     private string _passportData = string.Empty;
 
-    [NotifyDataErrorInfo]
     [ObservableProperty]
     [Required(ErrorMessage = "Выберите дату рождения!")]
     private DateOnly _dateOfBirth = DateOnly.FromDateTime(DateTime.Today);
 
-    [NotifyDataErrorInfo]
     [ObservableProperty]
     [Required(ErrorMessage = "Заполните почту!")]
     [EmailAddress(ErrorMessage = "Неверный формат почты!")]
     private string _email = string.Empty;
     
-    [NotifyDataErrorInfo]
     [ObservableProperty]
     [Required(ErrorMessage = "Заполните пароль!")]
     [MinLength(8, ErrorMessage = "Пароль должен быть не менее 8 символов!")]

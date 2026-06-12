@@ -16,7 +16,7 @@
 	<NavigationPage.TopCommandBar>
 		<Button Click="OpenDrawerButton_Click" VerticalAlignment="Center" Padding="5">
 			<icons:MaterialIcon Kind="Menu" Foreground="{DynamicResource PrimaryColor}" Height="25"/>
-		</Button >
+		</Button>
 	</NavigationPage.TopCommandBar>
 
 	<Grid RowDefinitions="Auto, *">

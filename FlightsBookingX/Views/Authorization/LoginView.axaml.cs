@@ -10,7 +10,7 @@ using Shared.Dtos;
 
 namespace FlightsBookingX.Views.Authorization;
 
-public partial class LoginView : UserControl
+public partial class LoginView : NavigationPage
 {
     private readonly WelcomeView _welcomeView = null!;
 
@@ -48,12 +48,10 @@ public partial class LoginView : UserControl
 
         try
         {
-            var result  = await AuthService.LoginAsync(email, password, RememberMeCheckBox.IsChecked == true);
+            var result = await AuthService.LoginAsync(email, password, RememberMeCheckBox.IsChecked == true);
 
-            if (!result.Success)
+            if (!result)
             {
-                AppState.MainView?.ShowToast(result.Error ?? "Неизвестная ошибка", NotificationType.Error);
-
                 return;
             }
 
@@ -85,5 +83,10 @@ public partial class LoginView : UserControl
     private void RegisterButton_OnClick(object? sender, RoutedEventArgs e)
     {
         _welcomeView.SwitchToRegistrationView();
+    }
+
+    private void ForgotPasswordButton_OnClick(object? sender, RoutedEventArgs e)
+    {
+        PushAsync(new EnterEmailView());
     }
 }

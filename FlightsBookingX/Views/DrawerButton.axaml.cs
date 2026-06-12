@@ -9,7 +9,7 @@ namespace FlightsBookingX;
 
 public partial class DrawerButton : UserControl
 {
-    private DrawerView _drawerView = new();
+    private Views.Menu.DrawerView _drawerView = new();
 
     public DrawerButton()
     {

@@ -5,6 +5,5 @@ namespace FlightsBookingX.ViewModels;
 
 public partial class MenuViewModel : ObservableObject
 {
-    [ObservableProperty]
-    private bool isFlightsLoading;
+    [ObservableProperty] public partial bool IsFlightsLoading { get; set; } = false;
 }

@@ -32,4 +32,20 @@ public class TicketService
             return null;
         }
     }
+
+    public static async Task DeleteTicket(int ticketId)
+    {
+        var response = await AppState.HttpClient.DeleteAsync($"Ticket/{ticketId}");
+        var body = await response.Content.ReadAsStringAsync();
+
+        if (!response.IsSuccessStatusCode)
+        {
+            AppState.MainView?.ShowToast($"Ошибка {response.StatusCode}. {body}", NotificationType.Error);
+            return;
+        }
+        else
+        {
+            AppState.MainView?.ShowToast("Успешно", NotificationType.Success);
+        }
+    }
 }

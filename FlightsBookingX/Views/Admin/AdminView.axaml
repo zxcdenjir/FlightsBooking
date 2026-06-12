@@ -1,14 +1,15 @@
-<TabbedPage xmlns="https://github.com/avaloniaui"
-            xmlns:avalonia="using:Material.Icons.Avalonia"
-            xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-            xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-            xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-            xmlns:pages="clr-namespace:FlightsBookingX.Views.Admin.Pages"
-            xmlns:u="https://irihi.tech/ursa"
-            mc:Ignorable="d" d:DesignWidth="1600" d:DesignHeight="900"
-            x:Class="FlightsBookingX.Views.Admin.AdminView"
-            Header="Админ-панель"
-            TabPlacement="Left">
+<TabbedPage
+    xmlns="https://github.com/avaloniaui"
+    xmlns:avalonia="using:Material.Icons.Avalonia"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:pages="clr-namespace:FlightsBookingX.Views.Admin.Pages"
+    xmlns:u="https://irihi.tech/ursa"
+    mc:Ignorable="d" d:DesignWidth="1600" d:DesignHeight="900"
+    x:Class="FlightsBookingX.Views.Admin.AdminView"
+    Header="Админ-панель"
+    TabPlacement="Left">
     <TabbedPage.PageTransition>
         <PageSlide Duration="0:00:00.200" Orientation="Vertical" />
     </TabbedPage.PageTransition>

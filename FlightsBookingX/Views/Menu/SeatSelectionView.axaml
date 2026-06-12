@@ -1,4 +1,3 @@
-<!-- FlightsBookingX/SeatSelectionView.axaml -->
 <ContentPage xmlns="https://github.com/avaloniaui"
 			 xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
 			 xmlns:d="http://schemas.openxmlformats.org/expression/blend/2008"

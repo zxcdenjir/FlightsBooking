@@ -1,0 +1,416 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:dtos="clr-namespace:Shared.Dtos;assembly=Shared"
+             xmlns:avalonia="clr-namespace:Material.Icons.Avalonia;assembly=Material.Icons.Avalonia"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             x:Class="FlightsBookingX.Views.Menu.TicketView"
+             x:DataType="dtos:TicketDto"
+             Margin="70"
+             Height="400">
+    <Border Background="{DynamicResource BgCard}"
+            BorderBrush="{DynamicResource BorderColor}"
+            BorderThickness="1"
+            CornerRadius="18"
+            Margin="0,0,0,16"
+            BoxShadow="0 10 28 0 #18000000"
+            ClipToBounds="True">
+
+        <Grid RowDefinitions="Auto,*,Auto">
+
+            <Border Grid.Row="0"
+                    Background="{DynamicResource PrimaryColor}"
+                    Padding="18,14">
+                <Grid ColumnDefinitions="Auto,*,Auto, Auto" VerticalAlignment="Center">
+
+                    <StackPanel Orientation="Horizontal" Spacing="10" VerticalAlignment="Center">
+                        <Border Width="34"
+                                Height="34"
+                                CornerRadius="10"
+                                Background="#22FFFFFF"
+                                VerticalAlignment="Center">
+                            <avalonia:MaterialIcon Kind="Ticket"
+                                                   Width="16"
+                                                   Height="16"
+                                                   Foreground="{DynamicResource TextOnPrimary}"
+                                                   HorizontalAlignment="Center"
+                                                   VerticalAlignment="Center" />
+                        </Border>
+
+                        <StackPanel Spacing="1" VerticalAlignment="Center">
+                            <TextBlock Text="Посадочный талон"
+                                       FontSize="17"
+                                       FontWeight="Bold"
+                                       Foreground="{DynamicResource TextOnPrimary}" />
+                            <TextBlock
+                                Text="{Binding Flight.FlightNumber, StringFormat='Рейс {0}'}"
+                                FontSize="11"
+                                Foreground="#DCE7FF" />
+                        </StackPanel>
+                    </StackPanel>
+
+                    <TextBlock Grid.Column="2"
+                               Text="{Binding BookingDate, StringFormat='{}Покупка {0:dd.MM.yy}'}"
+                               FontSize="11"
+                               Foreground="#DCE7FF"
+                               VerticalAlignment="Center"
+                               HorizontalAlignment="Right" />
+                    
+                    <Button Grid.Column="3" Classes="Danger" ToolTip.Tip="Отменить билет" Padding="0"
+                            Margin="10 0 0 0"
+                            Width="{Binding $self.Bounds.Height}"
+                            Click="DeleteTicketButton_OnClick">
+                        <avalonia:MaterialIcon Kind="Minus"/>
+                    </Button>
+                </Grid>
+            </Border>
+
+            <Grid Grid.Row="1"
+                  ColumnDefinitions="210,1,*,1,180"
+                  Background="{DynamicResource BgCard}">
+
+                <Border Grid.Column="0"
+                        Background="{DynamicResource BgCardSecondary}"
+                        Padding="18">
+                    <Grid RowDefinitions="Auto,Auto,Auto" VerticalAlignment="Center">
+
+                        <StackPanel Spacing="2">
+                            <TextBlock Text="ОТКУДА"
+                                       FontSize="10"
+                                       FontWeight="SemiBold"
+                                       Foreground="{DynamicResource TextMuted}" />
+                            <TextBlock
+                                Text="{Binding Flight.FromAirport.Code, FallbackValue='---'}"
+                                FontSize="34"
+                                FontWeight="Bold"
+                                Foreground="{DynamicResource TextPrimary}" />
+                            <TextBlock Text="{Binding Flight.FromAirport.Name, FallbackValue=''}"
+                                       FontSize="11"
+                                       Foreground="{DynamicResource TextSecondary}"
+                                       TextTrimming="CharacterEllipsis" />
+                        </StackPanel>
+
+                        <StackPanel Grid.Row="1" Margin="0,18,0,0" Spacing="2">
+                            <TextBlock Text="ВЫЛЕТ"
+                                       FontSize="10"
+                                       FontWeight="SemiBold"
+                                       Foreground="{DynamicResource TextMuted}" />
+                            <TextBlock
+                                Text="{Binding Flight.DepartureTime, StringFormat='{}{0:HH:mm}'}"
+                                FontSize="30"
+                                FontWeight="Bold"
+                                Foreground="{DynamicResource BrandDark}" />
+                        </StackPanel>
+
+                        <StackPanel Grid.Row="2" Margin="0,18,0,0" Spacing="2">
+                            <TextBlock Text="ДАТА"
+                                       FontSize="10"
+                                       FontWeight="SemiBold"
+                                       Foreground="{DynamicResource TextMuted}" />
+                            <TextBlock
+                                Text="{Binding Flight.DepartureTime, StringFormat='{}{0:dd MMM yyyy}'}"
+                                FontSize="14"
+                                FontWeight="SemiBold"
+                                Foreground="{DynamicResource TextPrimary}" />
+                        </StackPanel>
+
+                        
+                    </Grid>
+                </Border>
+
+                <Border Grid.Column="1"
+                        Background="{DynamicResource BorderColor}"
+                        Opacity="0.9" />
+
+                <Border Grid.Column="2"
+                        Padding="20,18">
+                    <Grid RowDefinitions="Auto,Auto,Auto" VerticalAlignment="Center">
+
+                        <Grid ColumnDefinitions="*,Auto,*" VerticalAlignment="Center">
+                            <StackPanel Spacing="2">
+                                <TextBlock Text="ВЫЛЕТ"
+                                           FontSize="10"
+                                           FontWeight="SemiBold"
+                                           Foreground="{DynamicResource TextMuted}" />
+                                <TextBlock
+                                    Text="{Binding Flight.FromAirport.Code, FallbackValue='---'}"
+                                    FontSize="24"
+                                    FontWeight="Bold"
+                                    Foreground="{DynamicResource TextPrimary}" />
+                                <TextBlock
+                                    Text="{Binding Flight.FromAirport.City.Name, FallbackValue=''}"
+                                    FontSize="12"
+                                    Foreground="{DynamicResource TextSecondary}"
+                                    TextTrimming="CharacterEllipsis" />
+                            </StackPanel>
+
+                            <Grid Grid.Column="1" ColumnDefinitions="Auto, *, Auto" Margin="0,8">
+
+                                <avalonia:MaterialIcon
+                                    Kind="AirplaneTakeoff"
+                                    Width="24" Height="24"
+                                    Foreground="{DynamicResource PrimaryColor}" />
+
+                                <Grid Grid.Column="1" Margin="8,0">
+
+                                    <Ellipse
+                                        Width="6" Height="6"
+                                        Fill="{DynamicResource PrimaryColor}"
+                                        HorizontalAlignment="Left"
+                                        VerticalAlignment="Center" />
+
+                                    <Rectangle
+                                        Height="2"
+                                        Margin="12,0"
+                                        HorizontalAlignment="Stretch"
+                                        Width="380">
+                                        <Rectangle.Fill>
+                                            <DrawingBrush
+                                                TileMode="Tile"
+                                                DestinationRect="0,0,12,2"
+                                                SourceRect="0,0,12,2"
+                                                Stretch="None">
+                                                <DrawingBrush.Drawing>
+                                                    <GeometryDrawing Brush="{DynamicResource PrimaryColor}">
+                                                        <GeometryDrawing.Geometry>
+                                                            <RectangleGeometry Rect="0,0,8,2" />
+                                                        </GeometryDrawing.Geometry>
+                                                    </GeometryDrawing>
+                                                </DrawingBrush.Drawing>
+                                            </DrawingBrush>
+                                        </Rectangle.Fill>
+                                    </Rectangle>
+
+                                    <Ellipse
+                                        Width="6" Height="6"
+                                        Fill="{DynamicResource PrimaryColor}"
+                                        HorizontalAlignment="Right"
+                                        VerticalAlignment="Center" />
+                                </Grid>
+
+                                <avalonia:MaterialIcon
+                                    Grid.Column="2"
+                                    Kind="AirplaneLanding"
+                                    Width="24" Height="24"
+                                    Foreground="{DynamicResource PrimaryColor}" />
+
+                            </Grid>
+
+                            <StackPanel Grid.Column="2"
+                                        Spacing="2"
+                                        HorizontalAlignment="Right">
+                                <TextBlock Text="ПРИЛЁТ"
+                                           FontSize="10"
+                                           FontWeight="SemiBold"
+                                           Foreground="{DynamicResource TextMuted}"
+                                           HorizontalAlignment="Right" />
+                                <TextBlock
+                                    Text="{Binding Flight.ToAirport.Code, FallbackValue='---'}"
+                                    FontSize="24"
+                                    FontWeight="Bold"
+                                    Foreground="{DynamicResource TextPrimary}"
+                                    HorizontalAlignment="Right" />
+                                <TextBlock
+                                    Text="{Binding Flight.ToAirport.City.Name, FallbackValue=''}"
+                                    FontSize="12"
+                                    Foreground="{DynamicResource TextSecondary}"
+                                    HorizontalAlignment="Right"
+                                    TextTrimming="CharacterEllipsis" />
+                            </StackPanel>
+                        </Grid>
+
+                        <Border Grid.Row="1"
+                                Margin="0,16,0,0"
+                                Background="{DynamicResource BgCardSecondary}"
+                                CornerRadius="12"
+                                Padding="14">
+                            <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto">
+                                <StackPanel Spacing="2">
+                                    <TextBlock Text="ВРЕМЯ В ПОЛЁТЕ"
+                                               FontSize="10"
+                                               FontWeight="SemiBold"
+                                               Foreground="{DynamicResource TextMuted}" />
+                                    <TextBlock
+                                        Text="{Binding Flight.OnTheWay, StringFormat='{}{0:%h}ч {0:%m}м'}"
+                                        FontSize="18"
+                                        FontWeight="Bold"
+                                        Foreground="{DynamicResource BrandDark}" />
+                                </StackPanel>
+
+                                <StackPanel Grid.Row="0" Grid.Column="1"
+                                            Spacing="2"
+                                            HorizontalAlignment="Right">
+                                    <TextBlock Text="САМОЛЁТ"
+                                               FontSize="10"
+                                               FontWeight="SemiBold"
+                                               Foreground="{DynamicResource TextMuted}"
+                                               HorizontalAlignment="Right" />
+                                    <TextBlock Text="{Binding Flight.Aircraft, FallbackValue=''}"
+                                               FontSize="14"
+                                               FontWeight="SemiBold"
+                                               Foreground="{DynamicResource TextPrimary}"
+                                               HorizontalAlignment="Right"
+                                               TextTrimming="CharacterEllipsis" />
+                                </StackPanel>
+                            </Grid>
+                        </Border>
+
+                        <Border Grid.Row="2"
+                                Margin="0,16,0,0"
+                                Background="{DynamicResource BrandLight}"
+                                CornerRadius="12"
+                                Padding="14">
+                            <Grid ColumnDefinitions="*,Auto" VerticalAlignment="Center">
+                                <StackPanel Spacing="2">
+                                    <TextBlock Text="РЕЙС"
+                                               FontSize="10"
+                                               FontWeight="SemiBold"
+                                               Foreground="{DynamicResource TextMuted}" />
+                                    <TextBlock
+                                        Text="{Binding Flight.FlightNumber, FallbackValue=''}"
+                                        FontSize="20"
+                                        FontWeight="Bold"
+                                        Foreground="{DynamicResource BrandDark}" />
+                                </StackPanel>
+
+                                <StackPanel Grid.Column="1"
+                                            Spacing="2"
+                                            HorizontalAlignment="Right">
+                                    <TextBlock Text="МЕСТО"
+                                               FontSize="10"
+                                               FontWeight="SemiBold"
+                                               Foreground="{DynamicResource TextMuted}"
+                                               HorizontalAlignment="Right" />
+                                    <TextBlock Text="{Binding SeatNumber}"
+                                               FontSize="18"
+                                               FontWeight="Bold"
+                                               Foreground="{DynamicResource BrandDark}"
+                                               HorizontalAlignment="Right" />
+                                </StackPanel>
+                            </Grid>
+                        </Border>
+                    </Grid>
+                </Border>
+
+                <Border Grid.Column="3"
+                        Background="{DynamicResource BorderColor}"
+                        Opacity="0.9" />
+
+                <Border Grid.Column="4"
+                        Background="{DynamicResource BgCardSecondary}"
+                        Padding="18">
+                    <Grid RowDefinitions="Auto,Auto,Auto" VerticalAlignment="Center" HorizontalAlignment="Right">
+
+                        <StackPanel Spacing="2" HorizontalAlignment="Right">
+                            <TextBlock Text="КУДА"
+                                       FontSize="10"
+                                       FontWeight="SemiBold"
+                                       HorizontalAlignment="Right"
+                                       Foreground="{DynamicResource TextMuted}" />
+                            <TextBlock
+                                HorizontalAlignment="Right"
+                                Text="{Binding Flight.ToAirport.Code, FallbackValue='---'}"
+                                FontSize="34"
+                                FontWeight="Bold"
+                                Foreground="{DynamicResource TextPrimary}" />
+                            <TextBlock Text="{Binding Flight.ToAirport.Name, FallbackValue=''}"
+                                       FontSize="11"
+                                       Foreground="{DynamicResource TextSecondary}"
+                                       TextTrimming="CharacterEllipsis" />
+                        </StackPanel>
+
+                        <StackPanel Grid.Row="1" Margin="0,18,0,0" Spacing="2" HorizontalAlignment="Right">
+                            <TextBlock Text="ПРИБЫТИЕ"
+                                       HorizontalAlignment="Right"
+                                       FontSize="10"
+                                       FontWeight="SemiBold"
+                                       Foreground="{DynamicResource TextMuted}" />
+                            <TextBlock
+                                HorizontalAlignment="Right"
+                                Text="{Binding Flight.ArrivalTime, StringFormat='{}{0:HH:mm}'}"
+                                FontSize="30"
+                                FontWeight="Bold"
+                                Foreground="{DynamicResource BrandDark}" />
+                        </StackPanel>
+
+                        <StackPanel Grid.Row="2" Margin="0,18,0,0" Spacing="2" HorizontalAlignment="Right">
+                            <TextBlock Text="ДАТА"
+                                       FontSize="10"
+                                       FontWeight="SemiBold"
+                                       HorizontalAlignment="Right"
+                                       Foreground="{DynamicResource TextMuted}" />
+                            <TextBlock
+                                HorizontalAlignment="Right"
+                                Text="{Binding Flight.ArrivalTime, StringFormat='{}{0:dd MMM yyyy}'}"
+                                FontSize="14"
+                                FontWeight="SemiBold"
+                                Foreground="{DynamicResource TextPrimary}" />
+                        </StackPanel>
+
+                        
+                    </Grid>
+                </Border>
+            </Grid>
+
+            <Border Grid.Row="2"
+                    Background="{DynamicResource BgCardSecondary}"
+                    BorderBrush="{DynamicResource BorderColor}"
+                    BorderThickness="0,1,0,0"
+                    Padding="18,10">
+                <Grid ColumnDefinitions="Auto,*,Auto,*,Auto">
+
+                    <TextBlock Grid.Column="0"
+                               Text="{Binding Id, StringFormat='# {0}'}"
+                               FontSize="12" FontWeight="SemiBold"
+                               Foreground="{DynamicResource TextMuted}"
+                               VerticalAlignment="Center" />
+
+                    <Border Grid.Column="1"
+                            Height="1"
+                            Margin="12,0"
+                            BorderBrush="{DynamicResource BorderColor}"
+                            BorderThickness="0,1,0,0" />
+
+                    <StackPanel Grid.Column="2"
+                                Orientation="Horizontal"
+                                Spacing="6"
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center">
+                        <avalonia:MaterialIcon Kind="Airplane"
+                                               Width="14" Height="14"
+                                               Foreground="{DynamicResource PrimaryColor}" />
+                        <TextBlock Text="{Binding Flight.FlightNumber}"
+                                   FontSize="12" FontWeight="Bold"
+                                   Foreground="{DynamicResource TextPrimary}" />
+                        <TextBlock Text="·"
+                                   FontSize="12"
+                                   Foreground="{DynamicResource TextMuted}" />
+                        <TextBlock Text="{Binding Flight.FromAirport.Code}"
+                                   FontSize="12" FontWeight="SemiBold"
+                                   Foreground="{DynamicResource TextSecondary}" />
+                        <TextBlock Text="→"
+                                   FontSize="12"
+                                   Foreground="{DynamicResource TextMuted}" />
+                        <TextBlock Text="{Binding Flight.ToAirport.Code}"
+                                   FontSize="12" FontWeight="SemiBold"
+                                   Foreground="{DynamicResource TextSecondary}" />
+                    </StackPanel>
+
+                    <Border Grid.Column="3"
+                            Height="1"
+                            Margin="12,0"
+                            BorderBrush="{DynamicResource BorderColor}"
+                            BorderThickness="0,1,0,0" />
+
+                    <TextBlock Grid.Column="4"
+                               Text="{Binding SeatNumber, StringFormat='Место {0}'}"
+                               FontSize="12" FontWeight="SemiBold"
+                               Foreground="{DynamicResource TextMuted}"
+                               HorizontalAlignment="Right"
+                               VerticalAlignment="Center" />
+                </Grid>
+            </Border>
+        </Grid>
+    </Border>
+</UserControl>

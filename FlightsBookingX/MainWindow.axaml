@@ -32,7 +32,8 @@
                 Padding="5">
                 <Image
                     Stretch="Uniform"
-                    Source="/Assets/Logo.png" />
+                    Source="/Assets/Logo.png" 
+                    RenderOptions.BitmapInterpolationMode="HighQuality"/>
             </Border>
             <TextBlock Grid.Column="1" Text="FlightsBooking" VerticalAlignment="Center" FontWeight="Bold"/>
         </Grid>

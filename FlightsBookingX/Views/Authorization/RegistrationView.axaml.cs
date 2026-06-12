@@ -9,7 +9,7 @@ using Shared.Dtos;
 
 namespace FlightsBookingX.Views.Authorization;
 
-public partial class RegistrationView : UserControl
+public partial class RegistrationView : ContentPage
 {
     private readonly WelcomeView _welcomeView = null!;
     
@@ -43,16 +43,7 @@ public partial class RegistrationView : UserControl
         
         UserDto user = vm.ToDto();
 
-        AppState.MainView?.StartLoading();
-
-        var success = await UserService.RegisterUserAsync(user);
-
-        AppState.MainView?.StopLoading();
-
-
-        if (success)
-        {
-            _welcomeView.SwitchToLoginView();
-        }
+        await NavigationPage.PushAsync(new SendCodeView(user));
+        
     }
 }

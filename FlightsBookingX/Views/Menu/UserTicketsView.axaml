@@ -1,98 +1,14 @@
-<ContentPage xmlns="https://github.com/avaloniaui"
-             xmlns:avalonia="using:Material.Icons.Avalonia"
-			 xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-			 xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-			 xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-			 xmlns:models="using:Shared.Dtos"
-			 mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
-			 x:Class="FlightsBookingX.UserTicketsView"
-			 Header="Мои билеты">
-	<!--TODO Поменять на CarouselPage-->
-	<Border Grid.Row="1" Margin="30" CornerRadius="20" ClipToBounds="True"
-	        Background="{DynamicResource BgInput}">
-		<ScrollViewer>
-			<ItemsControl Name="TicketsControl" Padding="10">
-				<ItemsControl.ItemsPanel>
-					<ItemsPanelTemplate>
-						<StackPanel Spacing="10" />
-					</ItemsPanelTemplate>
-				</ItemsControl.ItemsPanel>
-				<ItemsControl.ItemTemplate>
-					<DataTemplate x:DataType="models:TicketDto">
-						<Border Background="{DynamicResource BgCard}"
-								CornerRadius="12"
-								Padding="20 15"
-								BoxShadow="0 2 5 0 #05000000">
-							<Grid ColumnDefinitions="Auto, *, Auto, Auto">
-
-								<StackPanel Grid.Column="0" VerticalAlignment="Center"
-											Margin="0,0,15,0" Orientation="Vertical" Spacing="5">
-
-									<Border Grid.Column="0"
-											Width="36" Height="36"
-											CornerRadius="8"
-											Background="{DynamicResource BgInput}">
-										<avalonia:MaterialIcon Kind="Ticket" Width="16" Height="16"  Foreground="{DynamicResource PrimaryColor}" />
-										
-									</Border>
-									<TextBlock Grid.Column="1"
-											   Text="{Binding Flight.FlightNumber}"
-											   VerticalAlignment="Center"
-											   FontWeight="Bold"
-											   FontSize="13"
-											   Foreground="{DynamicResource PrimaryColor}" />
-
-								</StackPanel>
-
-								<StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="3">
-
-									<StackPanel Orientation="Horizontal" Spacing="8">
-										<TextBlock Text="{Binding Flight.FromAirport.Code}"
-												   FontWeight="SemiBold" FontSize="13" />
-										<PathIcon
-										Data="M14,16.94V12.94H5.08L5.05,10.93H14V6.94L19,11.94L14,16.94Z"
-										Width="10" Height="10" VerticalAlignment="Center" />
-										<TextBlock Text="{Binding Flight.ToAirport.Code}"
-												   FontWeight="SemiBold" FontSize="13" />
-										<TextBlock Text="|" Foreground="{DynamicResource BgInput}"
-												   Margin="2,0" />
-										<TextBlock
-										Text="{Binding Flight.DepartureTime, StringFormat='{}{0:dd MMM, HH:mm}'}"
-										FontSize="12"
-										Foreground="{DynamicResource TextSecondary}" />
-									</StackPanel>
-								</StackPanel>
-
-								<StackPanel Grid.Column="2" VerticalAlignment="Center"
-											Margin="0,0,20,0">
-									<TextBlock Text="МЕСТО" FontSize="10"
-											   Foreground="{DynamicResource TextSecondary}"
-											   HorizontalAlignment="Right" />
-									<TextBlock Text="{Binding SeatNumber}" FontSize="20"
-											   FontWeight="Heavy" HorizontalAlignment="Right"
-											   Foreground="{DynamicResource BrandDark}" />
-									<TextBlock
-									Text="{Binding BookingDate, StringFormat='{}Покупка: {0:dd.MM.yy}'}"
-									FontSize="10"
-									Foreground="{DynamicResource TextSecondary}"
-									HorizontalAlignment="Right" />
-								</StackPanel>
-
-								<Button Grid.Column="3"
-										Click="DeleteTicketButton_OnClick"
-										Classes="Outline"
-										Height="38"
-										Padding="10 0"
-										Foreground="#EF4444"
-										Tag="{Binding}">
-									<TextBlock Text="Отменить" />
-								</Button>
-
-							</Grid>
-						</Border>
-					</DataTemplate>
-				</ItemsControl.ItemTemplate>
-			</ItemsControl>
-		</ScrollViewer>
-	</Border>
+<ContentPage
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+    x:Class="FlightsBookingX.Views.Menu.UserTicketsView"
+    Header="Мои билеты">
+    <Border
+        Margin="30" CornerRadius="20" ClipToBounds="True"
+        Background="{DynamicResource BgInput}">
+        <Carousel Classes="Center Dot" Name="Carousel" IsSwipeEnabled="False" Theme="{DynamicResource FullCarousel}" />
+    </Border>
 </ContentPage>

@@ -1,14 +1,12 @@
-using Avalonia;
+using System.Linq;
 using Avalonia.Controls;
-using Avalonia.Markup.Xaml;
 using Avalonia.VisualTree;
 using FlightsBookingX.Core;
 using FlightsBookingX.Services;
-using FlightsBookingX.Views.Menu;
-using System.Linq;
+using FlightsBookingX.Views.Admin;
 using Ursa.Controls;
 
-namespace FlightsBookingX;
+namespace FlightsBookingX.Views.Menu;
 
 public partial class DrawerView : UserControl
 {
@@ -48,19 +46,21 @@ public partial class DrawerView : UserControl
         await AppState.MainView?.Nav.PushAsync(new UserTicketsView())!;
     }
 
-    private void EditProfileButton_OnClick(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
+    private async void EditProfileButton_OnClick(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
     {
-
+        _drawer?.Close();
+        await AppState.MainView?.Nav.PushAsync(new EditProfileView(AppState.CurrentUser!))!;
     }
 
     private async void AdminButton_Click(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
     {
         _drawer?.Close();
-        await AppState.MainView?.Nav.PushAsync(new Views.Admin.AdminView())!;
+        await AppState.MainView?.Nav.PushAsync(new AdminView())!;
     }
 
-    private void AboutButton_Click(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
+    private async void AboutButton_Click(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
     {
-
+        _drawer?.Close();
+        await AppState.MainView?.Nav.PushAsync(new AboutAppView())!;
     }
 }

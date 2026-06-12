@@ -41,6 +41,20 @@
 			<Setter Property="CornerRadius" Value="10"/>
 			<Setter Property="Padding" Value="12,10"/>
 		</Style>
+		
+		<Style Selector="TextBox.ForValidation">
+			<Setter Property="Height" Value="52"/>
+			<Setter Property="CornerRadius" Value="10"/>
+			<Setter Property="Padding" Value="12,10"/>
+			<Style Selector="^ /template/ Border">
+				<Setter Property="Height" Value="40"/>
+				<Setter Property="VerticalAlignment" Value="Top" />
+			</Style>
+			<Style Selector="^ /template/ DataValidationErrors /template/ ContentControl#InlineDataValidationContentControl">
+				<Setter Property="FontSize" Value="10"/>
+				<Setter Property="Margin" Value="0 2 0 0"/>
+			</Style>
+		</Style>
 
 		<Style Selector="Button">
 			<Setter Property="CornerRadius" Value="10"/>
@@ -97,19 +111,12 @@
 		<Style Selector="u|DatePickerBase">
 			<Setter Property="CornerRadius" Value="10"/>
 			<Setter Property="Padding" Value="12,10"/>
-		</Style>
-
-		<Style Selector="TextBox.ForValidation">
-			<Setter Property="Height" Value="50"/>
-			<Style Selector="^ /template/ Border">
-				<Setter Property="Height" Value="38"/>
-				<Setter Property="VerticalAlignment" Value="Top" />
-			</Style>
-			<Style Selector="^ /template/ DataValidationErrors /template/ ContentControl#InlineDataValidationContentControl">
-				<Setter Property="FontSize" Value="10"/>
-				<Setter Property="Margin" Value="0"/>
+			<Style Selector="^ /template/ TextBox#PART_TextBox">
+				<Setter Property="IsReadOnly" Value="True"/>
 			</Style>
 		</Style>
+		
+		
 
 		<Style Selector="u|DateOnlyPicker.ForValidation">
 			<Setter Property="Height" Value="45"/>
@@ -157,6 +164,31 @@
 				</Style>
 			</Style>
 
+		</Style>
+		
+		<Style Selector="ListBox#PART_ItemsPresenter2 /template/ ListBoxItem /template/ Ellipse#Container">
+			<Setter Property="Fill" Value="White"/>
+		</Style>
+		
+		<Style Selector="GroupBox">
+			<Setter Property="Background" Value="{DynamicResource BgCard}" />
+			<Setter Property="CornerRadius" Value="12" />
+			<Setter Property="Padding" Value="24" />
+			<Setter Property="Margin" Value="0,0,0,12" />
+			<Setter Property="BorderBrush" Value="{DynamicResource BorderColor}" />
+			<Setter Property="BorderThickness" Value="1" />
+			<Style Selector="^ /template/ ContentPresenter#PART_HeaderPresenter">
+				<Setter Property="FontSize" Value="11" />
+				<Setter Property="FontWeight" Value="SemiBold" />
+				<Setter Property="LetterSpacing" Value="1.5" />
+			</Style>
+		</Style>
+		
+		<Style Selector="u|Banner">
+			<Setter Property="CornerRadius" Value="10"/>
+			<Setter Property="Padding" Value="12"/>
+			<Setter Property="VerticalContentAlignment" Value="Center"/>
+			<Setter Property="Classes.Bordered" Value="True"/>
 		</Style>
 
 	</Application.Styles>
