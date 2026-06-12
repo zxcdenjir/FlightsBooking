@@ -8,7 +8,7 @@ using Avalonia.Android;
 namespace FlightsBookingX.Android;
 
 [Activity(
-    Label = "FlightsBookingX.Android",
+    Label = "FlightsBooking",
     Theme = "@style/MyTheme.NoActionBar",
     Icon = "@drawable/icon",
     MainLauncher = true,

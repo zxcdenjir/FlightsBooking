@@ -20,5 +20,12 @@ sealed class Program
             .WithDeveloperTools()
 #endif
             .WithInterFont()
+            .With(new Win32PlatformOptions
+            {
+                CompositionMode = new[]
+                {
+                    Win32CompositionMode.RedirectionSurface
+                }
+            })
             .LogToTrace();
 }

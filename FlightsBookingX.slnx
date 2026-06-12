@@ -1,12 +1,9 @@
 <Solution>
   <Project Path="../Shared/Shared/Shared.csproj" />
   <Project Path="FlightsBookingX.Android/FlightsBookingX.Android.csproj">
-    <Build Solution="Debug|*" Project="false" />
-    <Deploy Solution="Release|*" />
+    <Deploy />
   </Project>
-  <Project Path="FlightsBookingX.Browser/FlightsBookingX.Browser.csproj">
-    <Build Solution="Debug|*" Project="false" />
-  </Project>
+  <Project Path="FlightsBookingX.Browser/FlightsBookingX.Browser.csproj" />
   <Project Path="FlightsBookingX.Desktop/FlightsBookingX.Desktop.csproj" />
   <Project Path="FlightsBookingX.iOS/FlightsBookingX.iOS.csproj">
     <Build Solution="Debug|*" Project="false" />

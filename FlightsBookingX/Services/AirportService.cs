@@ -19,7 +19,7 @@ public class AirportService
 
             if (!response.IsSuccessStatusCode)
             {
-                AppState.MainView?.ShowToast($"Ошибка {response.StatusCode}. {body}", NotificationType.Error);
+                AppState.MainView?.ShowToast($"Ошибка {response.StatusCode}. {response.ReasonPhrase}", NotificationType.Error);
                 return null;
             }
 
