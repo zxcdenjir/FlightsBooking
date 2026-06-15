@@ -1,5 +1,5 @@
 <Solution>
-  <Project Path="../Shared/Shared/Shared.csproj" />
+  <Project Path="../FlightsBookingApi/Shared/Shared/Shared.csproj" />
   <Project Path="FlightsBookingX.Android/FlightsBookingX.Android.csproj">
     <Deploy />
   </Project>

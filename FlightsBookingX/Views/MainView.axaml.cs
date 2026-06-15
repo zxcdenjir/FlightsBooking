@@ -25,11 +25,8 @@ public partial class MainView : UserControl
     public MainView()
     {
         InitializeComponent();
-
-        if (Platform.IsAndroid)
-        {
-            RootScaler.LayoutTransform = new ScaleTransform(0.5, 0.5);
-        }
+        
+        SizeChanged += MainView_SizeChanged;
         
         DataContext = this;
 
@@ -76,7 +73,45 @@ public partial class MainView : UserControl
         };
     }
 
-    
+    private void MainView_SizeChanged(object? sender, SizeChangedEventArgs e)
+    {
+        // Базовое разрешение, под которое затачивался дизайн (ваша десктопная минималка)
+        const double baseWidth = 1280.0;
+        const double baseHeight = 720.0;
+
+        double currentWidth = e.NewSize.Width;
+        double currentHeight = e.NewSize.Height;
+
+        // Защита от нулевых размеров при инициализации
+        if (currentWidth <= 0 || currentHeight <= 0) return;
+
+        // Вычисляем коэффициенты масштабирования для обеих осей
+        double scaleX = currentWidth / baseWidth;
+        double scaleY = currentHeight / baseHeight;
+
+        // Выбираем минимальный коэффициент (Uniform-масштабирование),
+        // чтобы содержимое гарантированно влезло и по ширине, и по высоте.
+        double scale = Math.Min(scaleX, scaleY);
+
+        // --- НАСТРОЙКА ПОВЕДЕНИЯ ---
+        
+        // 1. Ограничение сверху: не хотим, чтобы на огромных 2K/4K мониторах 
+        // интерфейс раздувался. Пусть он просто растягивается адаптивно (Scale = 1.0)
+        if (scale > 1.0) 
+        {
+            scale = 1.0;
+        }
+        
+        // 2. Ограничение снизу: чтобы на совсем крошечных экранах 
+        // интерфейс не превратился в нечитаемую точку (минимальный масштаб 0.4)
+        if (scale < 0.4) 
+        {
+            scale = 0.4;
+        }
+
+        // Применяем трансформацию к нашему RootScaler
+        RootScaler.LayoutTransform = new ScaleTransform(scale, scale);
+    }
 
     public void ShowToast(string message, NotificationType notificationType)
     {

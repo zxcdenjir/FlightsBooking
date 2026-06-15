@@ -24,9 +24,6 @@ public partial class LoginView : NavigationPage
         InitializeComponent();
         _welcomeView = welcomeView;
 
-        EmailBox.Text = "admin1@mail.com";
-        PasswordBox.Text = "admin";
-
         if (!Platform.IsAndroid && !Platform.IsDesktop)
         {
             RememberMeCheckBox.IsVisible = false;
