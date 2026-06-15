@@ -12,6 +12,18 @@
         <ApplicationIcon>Logo.ico</ApplicationIcon>
     </PropertyGroup>
 
+    <PropertyGroup>
+        <AssemblyName>FlightsBooking</AssemblyName>
+        <Product>FlightsBooking</Product>
+        <ApplicationTitle>FlightsBooking</ApplicationTitle>
+    </PropertyGroup>
+
+    <PropertyGroup>
+        <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+        <SelfContained>true</SelfContained>
+        <PublishSingleFile>true</PublishSingleFile>
+    </PropertyGroup>
+
     <ItemGroup>
       <Content Include="Logo.ico" />
     </ItemGroup>
